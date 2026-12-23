@@ -6,6 +6,8 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..", "public");
 const PORT = Number(process.env.PORT || 4173);
+const CSP =
+  "default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'";
 
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -15,10 +17,22 @@ const TYPES = {
   ".svg": "image/svg+xml",
 };
 
+const SECURITY_HEADERS = {
+  "Content-Security-Policy": CSP,
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Strict-Transport-Security": "max-age=15552000",
+};
+
 function safePath(urlPath) {
   const decoded = decodeURIComponent(urlPath.split("?")[0]);
   const cleaned = normalize(decoded).replace(/^(\.\.[/\\])+/, "");
   return join(ROOT, cleaned);
+}
+
+function send(res, status, headers, body) {
+  res.writeHead(status, { ...SECURITY_HEADERS, ...headers });
+  res.end(body);
 }
 
 const server = createServer(async (req, res) => {
@@ -26,11 +40,15 @@ const server = createServer(async (req, res) => {
     const url = new URL(req.url || "/", `http://127.0.0.1:${PORT}`);
     if (url.pathname === "/api/models.json") {
       const body = await readFile(join(ROOT, "data", "models.json"));
-      res.writeHead(200, {
-        "content-type": "application/json; charset=utf-8",
-        "cache-control": "no-store",
-      });
-      res.end(body);
+      send(
+        res,
+        200,
+        {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "public, max-age=300, s-maxage=600",
+        },
+        body,
+      );
       return;
     }
 
@@ -38,11 +56,9 @@ const server = createServer(async (req, res) => {
     const info = await stat(filePath).catch(() => null);
     if (info?.isDirectory()) filePath = join(filePath, "index.html");
     const body = await readFile(filePath);
-    res.writeHead(200, { "content-type": TYPES[extname(filePath)] || "application/octet-stream" });
-    res.end(body);
+    send(res, 200, { "content-type": TYPES[extname(filePath)] || "application/octet-stream" }, body);
   } catch {
-    res.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
-    res.end("Not found");
+    send(res, 404, { "content-type": "text/plain; charset=utf-8" }, "Not found");
   }
 });
 

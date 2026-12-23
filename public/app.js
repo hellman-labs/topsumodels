@@ -96,99 +96,212 @@ function visibleModels() {
   return rows;
 }
 
-function bestApiHtml(model) {
+function safeHttpsUrl(value) {
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  if (!trimmed.startsWith("https://")) return null;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== "https:") return null;
+    return parsed.href;
+  } catch {
+    return null;
+  }
+}
+
+function makeEl(tag, options = {}, children = []) {
+  const node = document.createElement(tag);
+  if (options.className) node.className = options.className;
+  if (options.text != null) node.textContent = String(options.text);
+  if (options.title != null) node.title = String(options.title);
+  if (options.colSpan != null) node.colSpan = options.colSpan;
+  if (options.type) node.type = options.type;
+  if (options.dataset) {
+    for (const [key, value] of Object.entries(options.dataset)) {
+      node.dataset[key] = String(value);
+    }
+  }
+  for (const child of children) {
+    if (child) node.appendChild(child);
+  }
+  return node;
+}
+
+function externalLink(href, text, className) {
+  const safe = safeHttpsUrl(href);
+  if (!safe) return makeEl("span", { className: className || "muted", text });
+  const link = makeEl("a", { className, text });
+  link.href = safe;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  return link;
+}
+
+function appendBestApi(parent, model) {
   if (model.bestMeteredApi) {
     const extra = Math.max(0, (model.providers?.length || 0) - 1);
-    return `<span class="price-main">${formatPrice(model.bestMeteredApi.inputPerM)} / ${formatPrice(model.bestMeteredApi.outputPerM)}</span>
-      <span class="chip">${escapeHtml(model.bestMeteredApi.provider)}</span>
-      ${extra ? `<span class="chip">+${extra}</span>` : ""}`;
+    parent.appendChild(
+      makeEl("span", {
+        className: "price-main",
+        text: `${formatPrice(model.bestMeteredApi.inputPerM)} / ${formatPrice(model.bestMeteredApi.outputPerM)}`,
+      }),
+    );
+    parent.appendChild(makeEl("span", { className: "chip", text: model.bestMeteredApi.provider || "" }));
+    if (extra) parent.appendChild(makeEl("span", { className: "chip", text: `+${extra}` }));
+    return;
   }
-  if (model.hasFlatSub) return `<span class="chip">Flat sub</span>`;
-  return `<span class="muted">Weights only</span>`;
+  if (model.hasFlatSub) {
+    parent.appendChild(makeEl("span", { className: "chip", text: "Flat sub" }));
+    return;
+  }
+  parent.appendChild(makeEl("span", { className: "muted", text: "Weights only" }));
 }
 
-function weightsHtml(model) {
-  if (!model.hfTop) return `<span class="muted">—</span>`;
-  return `<a class="hf-link" href="${escapeHtml(model.hfTop.url)}" target="_blank" rel="noopener noreferrer">HF ↗</a>
-    <span class="weights-meta">${formatCount(model.hfTop.likes)} likes · ${formatCount(model.hfTop.downloads)} dl</span>`;
+function appendWeights(parent, model) {
+  if (!model.hfTop) {
+    parent.appendChild(makeEl("span", { className: "muted", text: "—" }));
+    return;
+  }
+  parent.appendChild(externalLink(model.hfTop.url, "HF ↗", "hf-link"));
+  parent.appendChild(
+    makeEl("span", {
+      className: "weights-meta",
+      text: `${formatCount(model.hfTop.likes)} likes · ${formatCount(model.hfTop.downloads)} dl`,
+    }),
+  );
 }
 
-function drawerHtml(model) {
-  const providers = (model.providers || [])
-    .map((p) => {
+function modelNameBlock(model) {
+  const wrap = makeEl("div", { className: "model-name" });
+  wrap.appendChild(document.createTextNode(model.name || model.id || ""));
+  if (model.isNew) wrap.appendChild(makeEl("span", { className: "new-pill", text: "New" }));
+  return wrap;
+}
+
+function drawerNode(model) {
+  const grid = makeEl("div", { className: "drawer-grid" });
+
+  const providersCol = makeEl("div");
+  providersCol.appendChild(makeEl("h3", { text: "Hosted providers" }));
+  const providers = model.providers || [];
+  if (!providers.length) {
+    providersCol.appendChild(makeEl("p", { className: "muted", text: "No hosted API indexed." }));
+  } else {
+    const list = makeEl("ul", { className: "provider-list" });
+    for (const provider of providers) {
       const price =
-        p.pricingType === "flat_sub"
+        provider.pricingType === "flat_sub"
           ? "Flat sub"
-          : `${formatPrice(p.inputPerM)} / ${formatPrice(p.outputPerM)}`;
-      return `<li>
-        <span>${escapeHtml(p.provider)}</span>
-        <span>
-          <span class="provider-price">${price}</span>
-          <span class="muted"> · ${formatContext(p.contextLength)}</span><br>
-          <span class="model-id" title="${escapeHtml(p.modelId)}">${escapeHtml(p.modelId)}</span>
-        </span>
-        <button type="button" class="copy-btn" data-copy="${escapeHtml(p.modelId)}">Copy</button>
-      </li>`;
-    })
-    .join("");
+          : `${formatPrice(provider.inputPerM)} / ${formatPrice(provider.outputPerM)}`;
+      const details = makeEl("span");
+      details.appendChild(makeEl("span", { className: "provider-price", text: price }));
+      details.appendChild(makeEl("span", { className: "muted", text: ` · ${formatContext(provider.contextLength)}` }));
+      details.appendChild(document.createElement("br"));
+      details.appendChild(
+        makeEl("span", {
+          className: "model-id",
+          text: provider.modelId || "",
+          title: provider.modelId || "",
+        }),
+      );
+      const copy = makeEl("button", {
+        className: "copy-btn",
+        type: "button",
+        text: "Copy",
+        dataset: { copy: provider.modelId || "" },
+      });
+      list.appendChild(makeEl("li", {}, [makeEl("span", { text: provider.provider || "" }), details, copy]));
+    }
+    providersCol.appendChild(list);
+  }
 
-  const variants = (model.hfVariants || [])
-    .map(
-      (v) => `<li>
-        <a class="hf-link" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(v.id)}</a>
-        <span class="weights-meta">${formatCount(v.likes)} likes · ${formatCount(v.downloads)} dl</span>
-      </li>`,
-    )
-    .join("");
+  const variantsCol = makeEl("div");
+  variantsCol.appendChild(makeEl("h3", { text: "Hugging Face variants" }));
+  const variants = model.hfVariants || [];
+  if (!variants.length) {
+    variantsCol.appendChild(makeEl("p", { className: "muted", text: "No Hugging Face weights indexed." }));
+  } else {
+    const list = makeEl("ul", { className: "variant-list" });
+    for (const variant of variants) {
+      list.appendChild(
+        makeEl("li", {}, [
+          externalLink(variant.url, variant.id || "", "hf-link"),
+          makeEl("span", {
+            className: "weights-meta",
+            text: `${formatCount(variant.likes)} likes · ${formatCount(variant.downloads)} dl`,
+          }),
+        ]),
+      );
+    }
+    variantsCol.appendChild(list);
+  }
 
-  return `<div class="drawer-grid">
-    <div>
-      <h3>Hosted providers</h3>
-      ${providers ? `<ul class="provider-list">${providers}</ul>` : `<p class="muted">No hosted API indexed.</p>`}
-    </div>
-    <div>
-      <h3>Hugging Face variants</h3>
-      ${variants ? `<ul class="variant-list">${variants}</ul>` : `<p class="muted">No Hugging Face weights indexed.</p>`}
-    </div>
-  </div>`;
+  grid.appendChild(providersCol);
+  grid.appendChild(variantsCol);
+  return grid;
 }
 
 function renderTable(models) {
-  els.rows.innerHTML = models
-    .map((model) => {
-      const open = state.openId === model.id;
-      return `<tr class="model-row${open ? " is-open" : ""}" data-id="${escapeHtml(model.id)}">
-        <td class="rank">${model.rank}</td>
-        <td>
-          <div class="model-name">${escapeHtml(model.name)}${model.isNew ? `<span class="new-pill">New</span>` : ""}</div>
-          <p class="note">${escapeHtml(model.note || "")}</p>
-        </td>
-        <td class="specs">${specsText(model)}</td>
-        <td class="price">${bestApiHtml(model)}</td>
-        <td class="weights">${weightsHtml(model)}</td>
-      </tr>
-      ${open ? `<tr class="drawer" data-drawer="${escapeHtml(model.id)}"><td colspan="5">${drawerHtml(model)}</td></tr>` : ""}`;
-    })
-    .join("");
+  const fragment = document.createDocumentFragment();
+  for (const model of models) {
+    const open = state.openId === model.id;
+    const row = makeEl("tr", {
+      className: open ? "model-row is-open" : "model-row",
+      dataset: { id: model.id || "" },
+    });
+    row.appendChild(makeEl("td", { className: "rank", text: model.rank }));
+
+    const modelCell = makeEl("td");
+    modelCell.appendChild(modelNameBlock(model));
+    modelCell.appendChild(makeEl("p", { className: "note", text: model.note || "" }));
+    row.appendChild(modelCell);
+
+    row.appendChild(makeEl("td", { className: "specs", text: specsText(model) }));
+    const priceCell = makeEl("td", { className: "price" });
+    appendBestApi(priceCell, model);
+    row.appendChild(priceCell);
+    const weightsCell = makeEl("td", { className: "weights" });
+    appendWeights(weightsCell, model);
+    row.appendChild(weightsCell);
+    fragment.appendChild(row);
+
+    if (open) {
+      const drawer = makeEl("tr", { className: "drawer", dataset: { drawer: model.id || "" } });
+      const cell = makeEl("td", { colSpan: 5 });
+      cell.appendChild(drawerNode(model));
+      drawer.appendChild(cell);
+      fragment.appendChild(drawer);
+    }
+  }
+  els.rows.replaceChildren(fragment);
 }
 
 function renderCards(models) {
   els.cards.hidden = false;
-  els.cards.innerHTML = models
-    .map((model) => {
-      const open = state.openId === model.id;
-      return `<article class="card" data-id="${escapeHtml(model.id)}">
-        <div class="card-top">
-          <div><span class="rank">${model.rank}</span> <span class="model-name">${escapeHtml(model.name)}</span>${model.isNew ? `<span class="new-pill">New</span>` : ""}</div>
-        </div>
-        <div class="card-sub">
-          <span class="specs">${specsText(model)}</span>
-          <span class="price">${bestApiHtml(model)}</span>
-        </div>
-        ${open ? drawerHtml(model) : ""}
-      </article>`;
-    })
-    .join("");
+  const fragment = document.createDocumentFragment();
+  for (const model of models) {
+    const open = state.openId === model.id;
+    const card = makeEl("article", { className: "card", dataset: { id: model.id || "" } });
+    const top = makeEl("div", { className: "card-top" });
+    const title = makeEl("div");
+    title.appendChild(makeEl("span", { className: "rank", text: model.rank }));
+    title.appendChild(document.createTextNode(" "));
+    title.appendChild(makeEl("span", { className: "model-name", text: model.name || model.id || "" }));
+    if (model.isNew) title.appendChild(makeEl("span", { className: "new-pill", text: "New" }));
+    top.appendChild(title);
+    card.appendChild(top);
+
+    const sub = makeEl("div", { className: "card-sub" });
+    sub.appendChild(makeEl("span", { className: "specs", text: specsText(model) }));
+    const price = makeEl("span", { className: "price" });
+    appendBestApi(price, model);
+    sub.appendChild(price);
+    card.appendChild(sub);
+
+    if (open) card.appendChild(drawerNode(model));
+    fragment.appendChild(card);
+  }
+  els.cards.replaceChildren(fragment);
 }
 
 function renderSortButtons() {
@@ -208,14 +321,6 @@ function render() {
   renderSortButtons();
   renderTable(models);
   renderCards(models);
-}
-
-function escapeHtml(value) {
-  return String(value ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
 }
 
 async function copyText(text, button) {
