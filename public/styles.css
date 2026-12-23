@@ -100,6 +100,15 @@ html, body {
   gap: 0.3rem;
 }
 
+.filter-divider {
+  display: inline-block;
+  width: 1px;
+  height: 1.2rem;
+  background: var(--line);
+  margin: 0 0.2rem;
+  flex: 0 0 1px;
+}
+
 .pill, .sort-btn, .copy-btn, .hosted-toggle {
   font: inherit;
   color: var(--fg);
@@ -212,6 +221,11 @@ html, body {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.catalog .price {
+  white-space: nowrap;
+  min-width: 14rem;
 }
 
 .price-main { font-weight: 600; }
@@ -340,6 +354,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .sort-wrap { display: block; order: 3; }
 
   .hosted-toggle { order: 2; }
+
+  .filter-divider { display: none; }
 
   .table-wrap { display: none; }
 
