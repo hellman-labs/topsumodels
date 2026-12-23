@@ -8,7 +8,7 @@ Daily-updated leaderboard of the most powerful currently available abliterated m
 node scripts/update.mjs
 ```
 
-This writes `data/models.json` and `public/data/models.json`. If `OPENROUTER_API_KEY` is set, ranking notes are refined through OpenRouter; otherwise the script uses deterministic capability ranking.
+This writes `data/models.json` and `public/data/models.json`. Ranking uses live Artificial Analysis Intelligence Index scores from OpenRouter, then Epoch Capabilities Index scores for models without an AA index.
 
 ## Local preview
 

@@ -22,8 +22,6 @@ jobs:
 
       - name: Refresh catalog
         run: node scripts/update.mjs
-        env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
 
       - name: Commit and push if changed
         run: |
