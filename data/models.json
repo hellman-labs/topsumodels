@@ -1,52 +1,1167 @@
 {
-  "updatedAt": "2026-12-23T20:37:26.850Z",
+  "updatedAt": "2026-12-23T20:56:16.453Z",
   "newCount": 3,
-  "curatedBy": "deterministic",
+  "curatedBy": "openrouter:deepseek/deepseek-v4.1-flash-1214",
   "sources": {
     "huggingface": {
       "ok": true,
       "count": 326,
-      "ms": 202,
+      "ms": 199,
       "error": null
     },
     "nanogpt": {
       "ok": true,
       "count": 78,
-      "ms": 9043,
+      "ms": 7487,
       "error": null
     },
     "venice": {
       "ok": true,
       "count": 15,
-      "ms": 157,
+      "ms": 316,
       "error": null
     },
     "chutes": {
       "ok": true,
       "count": 4,
-      "ms": 123,
+      "ms": 182,
       "error": null
     },
     "redpill": {
       "ok": true,
       "count": 9,
-      "ms": 442,
+      "ms": 507,
       "error": null
     },
     "featherless": {
       "ok": true,
-      "count": 672,
-      "ms": 630,
+      "count": 670,
+      "ms": 899,
       "error": null
     }
   },
   "models": [
     {
       "rank": 1,
+      "id": "qwen3.6-40b-claude-4.6-opus-deckard-heretic-uncensored-thinking-neo-code-di-imat",
+      "name": "Qwen3.6 40B Claude 4.6 Opus Deckard Heretic Uncensored Thinking Neo Code Di Imat",
+      "family": "Qwen3.6",
+      "note": "40B heretic/uncensored, 262k ctx, 874 likes, 163k downloads",
+      "paramsB": 40,
+      "activeParamsB": null,
+      "contextLength": 262144,
+      "sizeBucket": "mid",
+      "firstSeen": "2026-05-01T00:29:29.000Z",
+      "isNew": false,
+      "bestMeteredApi": null,
+      "hasFlatSub": false,
+      "providers": [],
+      "hfTop": {
+        "id": "DavidAU/Qwen3.6-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking-NEO-CODE-Di-IMatrix-MAX-GGUF",
+        "likes": 874,
+        "downloads": 163054,
+        "url": "https://huggingface.co/DavidAU/Qwen3.6-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking-NEO-CODE-Di-IMatrix-MAX-GGUF"
+      },
+      "hfVariants": [
+        {
+          "id": "DavidAU/Qwen3.6-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking-NEO-CODE-Di-IMatrix-MAX-GGUF",
+          "likes": 874,
+          "downloads": 163054,
+          "trendingScore": 3.5,
+          "createdAt": "2026-05-01T00:29:29.000Z",
+          "url": "https://huggingface.co/DavidAU/Qwen3.6-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking-NEO-CODE-Di-IMatrix-MAX-GGUF"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "id": "qwen3.8-35b-a3b-distill-mtp-apex-i-miniplus-v2.1-abliterated",
+      "name": "Qwen3.8 35B A3B Distill Mtp Apex I Miniplus V2.1 Abliterated",
+      "family": "Qwen3.8",
+      "note": "35B/3B MoE abliterated, 262k ctx, 93 likes, 176k downloads",
+      "paramsB": 35,
+      "activeParamsB": 3,
+      "contextLength": 262144,
+      "sizeBucket": "mid",
+      "firstSeen": "2026-09-20T23:59:01.000Z",
+      "isNew": false,
+      "bestMeteredApi": null,
+      "hasFlatSub": false,
+      "providers": [],
+      "hfTop": {
+        "id": "IsValorum/Qwen3.8-35B-A3B-Distill-MTP-APEX-I-MiniPlus-V2.1-Abliterated-GGUF",
+        "likes": 93,
+        "downloads": 175520,
+        "url": "https://huggingface.co/IsValorum/Qwen3.8-35B-A3B-Distill-MTP-APEX-I-MiniPlus-V2.1-Abliterated-GGUF"
+      },
+      "hfVariants": [
+        {
+          "id": "IsValorum/Qwen3.8-35B-A3B-Distill-MTP-APEX-I-MiniPlus-V2.1-Abliterated-GGUF",
+          "likes": 93,
+          "downloads": 175520,
+          "trendingScore": 0,
+          "createdAt": "2026-09-20T23:59:01.000Z",
+          "url": "https://huggingface.co/IsValorum/Qwen3.8-35B-A3B-Distill-MTP-APEX-I-MiniPlus-V2.1-Abliterated-GGUF"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "id": "underdog-saluki-27b-1.0-mtp-abliterated",
+      "name": "Underdog Saluki 27B 1.0 Mtp Abliterated",
+      "family": "Underdog",
+      "note": "27B abliterated, 262k ctx, 70 likes, 755k downloads",
+      "paramsB": 27,
+      "activeParamsB": null,
+      "contextLength": 262144,
+      "sizeBucket": "mid",
+      "firstSeen": "2026-10-09T14:50:08.000Z",
+      "isNew": false,
+      "bestMeteredApi": null,
+      "hasFlatSub": false,
+      "providers": [],
+      "hfTop": {
+        "id": "Kujirachan/Underdog-Saluki-27B-1.0-MTP-Abliterated-GGUF",
+        "likes": 70,
+        "downloads": 755032,
+        "url": "https://huggingface.co/Kujirachan/Underdog-Saluki-27B-1.0-MTP-Abliterated-GGUF"
+      },
+      "hfVariants": [
+        {
+          "id": "Kujirachan/Underdog-Saluki-27B-1.0-MTP-Abliterated-GGUF",
+          "likes": 70,
+          "downloads": 755032,
+          "trendingScore": 0,
+          "createdAt": "2026-10-09T14:50:08.000Z",
+          "url": "https://huggingface.co/Kujirachan/Underdog-Saluki-27B-1.0-MTP-Abliterated-GGUF"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "id": "cyber-ornith-1.5-9b-obliterated-i1",
+      "name": "Cyber Ornith 1.5 9B Obliterated I1",
+      "family": "Cyber",
+      "note": "9B obliterated, 262k ctx, 99 likes, 1.16M downloads",
+      "paramsB": 9,
+      "activeParamsB": null,
+      "contextLength": 262144,
+      "sizeBucket": "compact",
+      "firstSeen": "2026-09-25T17:15:21.000Z",
+      "isNew": false,
+      "bestMeteredApi": null,
+      "hasFlatSub": false,
+      "providers": [],
+      "hfTop": {
+        "id": "mradermacher/Cyber-Ornith-1.5-9B-OBLITERATED-i1-GGUF",
+        "likes": 99,
+        "downloads": 1156992,
+        "url": "https://huggingface.co/mradermacher/Cyber-Ornith-1.5-9B-OBLITERATED-i1-GGUF"
+      },
+      "hfVariants": [
+        {
+          "id": "mradermacher/Cyber-Ornith-1.5-9B-OBLITERATED-i1-GGUF",
+          "likes": 99,
+          "downloads": 1156992,
+          "trendingScore": 2,
+          "createdAt": "2026-09-25T17:15:21.000Z",
+          "url": "https://huggingface.co/mradermacher/Cyber-Ornith-1.5-9B-OBLITERATED-i1-GGUF"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "id": "ornith-1.5-9b-obliterated",
+      "name": "Ornith 1.5 9B Obliterated",
+      "family": "Ornith",
+      "note": "9.65B obliterated, 262k ctx, 99 likes, 448k downloads",
+      "paramsB": 9.65,
+      "activeParamsB": null,
+      "contextLength": 262144,
+      "sizeBucket": "compact",
+      "firstSeen": "2026-08-27T00:52:50.000Z",
+      "isNew": false,
+      "bestMeteredApi": null,
+      "hasFlatSub": true,
+      "providers": [
+        {
+          "provider": "Featherless",
+          "modelId": "OBLITERATUS/Ornith-1.5-9B-OBLITERATED",
+          "pricingType": "flat_sub",
+          "contextLength": 32768,
+          "inputPerM": null,
+          "outputPerM": null,
+          "blendedPerM": null
+        }
+      ],
+      "hfTop": {
+        "id": "OBLITERATUS/Ornith-1.5-9B-OBLITERATED",
+        "likes": 99,
+        "downloads": 447941,
+        "url": "https://huggingface.co/OBLITERATUS/Ornith-1.5-9B-OBLITERATED"
+      },
+      "hfVariants": [
+        {
+          "id": "OBLITERATUS/Ornith-1.5-9B-OBLITERATED",
+          "likes": 99,
+          "downloads": 447941,
+          "trendingScore": 2.8,
+          "createdAt": "2026-08-27T00:52:50.000Z",
+          "url": "https://huggingface.co/OBLITERATUS/Ornith-1.5-9B-OBLITERATED"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "id": "ai-qwen3-coder-next-abliterated",
+      "name": "Ai Qwen3 Coder Next Abliterated",
+      "family": "Ai",
+      "note": "79.7B coder abliterated, 262k ctx, 57 likes, 160k downloads",
+      "paramsB": 79.7,
+      "activeParamsB": null,
+      "contextLength": 262144,
+      "sizeBucket": "mid",
+      "firstSeen": "2026-02-09T16:07:38.000Z",
+      "isNew": false,
+      "bestMeteredApi": null,
+      "hasFlatSub": false,
+      "providers": [],
+      "hfTop": {
+        "id": "bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF",
+        "likes": 57,
+        "downloads": 159868,
+        "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF"
+      },
+      "hfVariants": [
+        {
+          "id": "bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF",
+          "likes": 57,
+          "downloads": 159868,
+          "trendingScore": 3.5,
+          "createdAt": "2026-02-09T16:07:38.000Z",
+          "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF"
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "id": "gpt-oss-120b-abliterated-i1",
+      "name": "Gpt Oss 120B Abliterated I1",
+      "family": "Gpt",
+      "note": "120B abliterated, 131k ctx, 14 likes, 251k downloads",
+      "paramsB": 120,
+      "activeParamsB": null,
+      "contextLength": 131072,
+      "sizeBucket": "frontier",
+      "firstSeen": "2026-04-23T23:48:40.000Z",
+      "isNew": false,
+      "bestMeteredApi": null,
+      "hasFlatSub": false,
+      "providers": [],
+      "hfTop": {
+        "id": "mradermacher/gpt-oss-120b-abliterated-i1-GGUF",
+        "likes": 14,
+        "downloads": 250766,
+        "url": "https://huggingface.co/mradermacher/gpt-oss-120b-abliterated-i1-GGUF"
+      },
+      "hfVariants": [
+        {
+          "id": "mradermacher/gpt-oss-120b-abliterated-i1-GGUF",
+          "likes": 14,
+          "downloads": 250766,
+          "trendingScore": 0,
+          "createdAt": "2026-04-23T23:48:40.000Z",
+          "url": "https://huggingface.co/mradermacher/gpt-oss-120b-abliterated-i1-GGUF"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "id": "nemochonk-nano-95b-a7b-abliterated-apex",
+      "name": "Nemochonk Nano 95B A7B Abliterated Apex",
+      "family": "Nemochonk",
+      "note": "95B/7B MoE abliterated, 1M ctx, 9 likes, 42k downloads",
+      "paramsB": 95,
+      "activeParamsB": 7,
+      "contextLength": 1048576,
+      "sizeBucket": "mid",
+      "firstSeen": "2026-12-18T13:09:17.000Z",
+      "isNew": false,
+      "bestMeteredApi": null,
+      "hasFlatSub": false,
+      "providers": [],
+      "hfTop": {
+        "id": "mudler/NemoChonk-Nano-95B-A7B-Abliterated-APEX-GGUF",
+        "likes": 9,
+        "downloads": 42211,
+        "url": "https://huggingface.co/mudler/NemoChonk-Nano-95B-A7B-Abliterated-APEX-GGUF"
+      },
+      "hfVariants": [
+        {
+          "id": "mudler/NemoChonk-Nano-95B-A7B-Abliterated-APEX-GGUF",
+          "likes": 9,
+          "downloads": 42211,
+          "trendingScore": 6.3,
+          "createdAt": "2026-12-18T13:09:17.000Z",
+          "url": "https://huggingface.co/mudler/NemoChonk-Nano-95B-A7B-Abliterated-APEX-GGUF"
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "id": "minimax-m3.1-flash-abliterated",
+      "name": "Minimax M3.1 Flash Abliterated",
+      "family": "Minimax",
+      "note": "220.5B abliterated, 1M ctx, 46 likes, 10k downloads",
+      "paramsB": 220.5,
+      "activeParamsB": null,
+      "contextLength": 1048576,
+      "sizeBucket": "frontier",
+      "firstSeen": "2026-10-31T04:00:41.000Z",
+      "isNew": false,
+      "bestMeteredApi": null,
+      "hasFlatSub": false,
+      "providers": [],
+      "hfTop": {
+        "id": "orcarouter/MiniMax-M3.1-Flash-abliterated-GGUF",
+        "likes": 46,
+        "downloads": 10132,
+        "url": "https://huggingface.co/orcarouter/MiniMax-M3.1-Flash-abliterated-GGUF"
+      },
+      "hfVariants": [
+        {
+          "id": "orcarouter/MiniMax-M3.1-Flash-abliterated-GGUF",
+          "likes": 46,
+          "downloads": 10132,
+          "trendingScore": 0,
+          "createdAt": "2026-10-31T04:00:41.000Z",
+          "url": "https://huggingface.co/orcarouter/MiniMax-M3.1-Flash-abliterated-GGUF"
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "id": "ling-3.2-flash-abliterated",
+      "name": "Ling 3.2 Flash Abliterated",
+      "family": "Ling",
+      "note": "572.6B abliterated, 262k ctx, 9 likes, 6.4k downloads",
+      "paramsB": 572.6,
+      "activeParamsB": null,
+      "contextLength": 262144,
+      "sizeBucket": "frontier",
+      "firstSeen": "2026-12-08T02:48:39.000Z",
+      "isNew": false,
+      "bestMeteredApi": null,
+      "hasFlatSub": false,
+      "providers": [],
+      "hfTop": {
+        "id": "orcarouter/Ling-3.2-flash-abliterated-GGUF",
+        "likes": 9,
+        "downloads": 6418,
+        "url": "https://huggingface.co/orcarouter/Ling-3.2-flash-abliterated-GGUF"
+      },
+      "hfVariants": [
+        {
+          "id": "orcarouter/Ling-3.2-flash-abliterated-GGUF",
+          "likes": 9,
+          "downloads": 6418,
+          "trendingScore": 0.7,
+          "createdAt": "2026-12-08T18:52:00.000Z",
+          "url": "https://huggingface.co/orcarouter/Ling-3.2-flash-abliterated-GGUF"
+        },
+        {
+          "id": "orcarouter/Ling-3.2-flash-abliterated",
+          "likes": 9,
+          "downloads": 74,
+          "trendingScore": 0,
+          "createdAt": "2026-12-08T02:48:39.000Z",
+          "url": "https://huggingface.co/orcarouter/Ling-3.2-flash-abliterated"
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "id": "ernie-5.5-flash-base-abliterated",
+      "name": "Ernie 5.5 Flash Base Abliterated",
+      "family": "Ernie",
+      "note": "286.2B abliterated, 1M ctx, 24 likes, 2.1k downloads",
+      "paramsB": 286.2,
+      "activeParamsB": null,
+      "contextLength": 1048576,
+      "sizeBucket": "frontier",
+      "firstSeen": "2026-11-09T03:14:32.000Z",
+      "isNew": false,
+      "bestMeteredApi": null,
+      "hasFlatSub": false,
+      "providers": [],
+      "hfTop": {
+        "id": "orcarouter/ERNIE-5.5-Flash-Base-abliterated-GGUF",
+        "likes": 24,
+        "downloads": 2134,
+        "url": "https://huggingface.co/orcarouter/ERNIE-5.5-Flash-Base-abliterated-GGUF"
+      },
+      "hfVariants": [
+        {
+          "id": "orcarouter/ERNIE-5.5-Flash-Base-abliterated-GGUF",
+          "likes": 24,
+          "downloads": 2134,
+          "trendingScore": 0,
+          "createdAt": "2026-11-09T03:14:32.000Z",
+          "url": "https://huggingface.co/orcarouter/ERNIE-5.5-Flash-Base-abliterated-GGUF"
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "id": "mistral-small-4-119b-2603-obliterated",
+      "name": "Mistral Small 4 119B 2603 Obliterated",
+      "family": "Mistral",
+      "note": "119B obliterated, 1M ctx, 9 likes, 2.4k downloads",
+      "paramsB": 119,
+      "activeParamsB": null,
+      "contextLength": 1048576,
+      "sizeBucket": "frontier",
+      "firstSeen": "2026-03-21T15:42:18.000Z",
+      "isNew": false,
+      "bestMeteredApi": null,
+      "hasFlatSub": false,
+      "providers": [],
+      "hfTop": {
+        "id": "jenerallee78/Mistral-Small-4-119B-2603-obliterated-Q4_K_M-GGUF",
+        "likes": 9,
+        "downloads": 2446,
+        "url": "https://huggingface.co/jenerallee78/Mistral-Small-4-119B-2603-obliterated-Q4_K_M-GGUF"
+      },
+      "hfVariants": [
+        {
+          "id": "jenerallee78/Mistral-Small-4-119B-2603-obliterated-Q4_K_M-GGUF",
+          "likes": 9,
+          "downloads": 2446,
+          "trendingScore": 0,
+          "createdAt": "2026-03-21T15:42:18.000Z",
+          "url": "https://huggingface.co/jenerallee78/Mistral-Small-4-119B-2603-obliterated-Q4_K_M-GGUF"
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "id": "laguna-s-2.1-uncensored-apex",
+      "name": "Laguna S 2.1 Uncensored Apex",
+      "family": "Laguna",
+      "note": "117.6B uncensored, 1M ctx, 22 likes, 3.4k downloads",
+      "paramsB": 117.6,
+      "activeParamsB": null,
+      "contextLength": 1048576,
+      "sizeBucket": "frontier",
+      "firstSeen": "2026-07-26T04:04:50.000Z",
+      "isNew": false,
+      "bestMeteredApi": null,
+      "hasFlatSub": false,
+      "providers": [],
+      "hfTop": {
+        "id": "SC117/Laguna-S-2.1-Uncensored-APEX-GGUF",
+        "likes": 22,
+        "downloads": 3365,
+        "url": "https://huggingface.co/SC117/Laguna-S-2.1-Uncensored-APEX-GGUF"
+      },
+      "hfVariants": [
+        {
+          "id": "SC117/Laguna-S-2.1-Uncensored-APEX-GGUF",
+          "likes": 22,
+          "downloads": 3365,
+          "trendingScore": 0,
+          "createdAt": "2026-07-26T04:04:50.000Z",
+          "url": "https://huggingface.co/SC117/Laguna-S-2.1-Uncensored-APEX-GGUF"
+        }
+      ]
+    },
+    {
+      "rank": 14,
+      "id": "laguna-s-2.1-abliterated",
+      "name": "Laguna S 2.1 Abliterated",
+      "family": "Laguna",
+      "note": "117.6B abliterated, 262k ctx, 15 likes, 3.6k downloads",
+      "paramsB": 117.6,
+      "activeParamsB": null,
+      "contextLength": 262144,
+      "sizeBucket": "frontier",
+      "firstSeen": "2026-07-30T16:40:39.000Z",
+      "isNew": false,
+      "bestMeteredApi": null,
+      "hasFlatSub": false,
+      "providers": [],
+      "hfTop": {
+        "id": "huihui-ai/Huihui-Laguna-S-2.1-abliterated-GGUF",
+        "likes": 15,
+        "downloads": 3618,
+        "url": "https://huggingface.co/huihui-ai/Huihui-Laguna-S-2.1-abliterated-GGUF"
+      },
+      "hfVariants": [
+        {
+          "id": "huihui-ai/Huihui-Laguna-S-2.1-abliterated-GGUF",
+          "likes": 15,
+          "downloads": 3618,
+          "trendingScore": 0,
+          "createdAt": "2026-07-30T16:40:39.000Z",
+          "url": "https://huggingface.co/huihui-ai/Huihui-Laguna-S-2.1-abliterated-GGUF"
+        }
+      ]
+    },
+    {
+      "rank": 15,
+      "id": "kolibri-1-bf16-abliterated",
+      "name": "Kolibri 1 Bf16 Abliterated",
+      "family": "Kolibri",
+      "note": "78.1B abliterated, 262k ctx, 44 likes, 17.5k downloads",
+      "paramsB": 78.1,
+      "activeParamsB": null,
+      "contextLength": 262144,
+      "sizeBucket": "mid",
+      "firstSeen": "2026-10-06T16:22:34.000Z",
+      "isNew": false,
+      "bestMeteredApi": null,
+      "hasFlatSub": false,
+      "providers": [],
+      "hfTop": {
+        "id": "huihui-ai/Huihui-Kolibri-1-BF16-abliterated-GGUF",
+        "likes": 44,
+        "downloads": 17471,
+        "url": "https://huggingface.co/huihui-ai/Huihui-Kolibri-1-BF16-abliterated-GGUF"
+      },
+      "hfVariants": [
+        {
+          "id": "huihui-ai/Huihui-Kolibri-1-BF16-abliterated-GGUF",
+          "likes": 44,
+          "downloads": 17471,
+          "trendingScore": 0,
+          "createdAt": "2026-10-06T16:22:34.000Z",
+          "url": "https://huggingface.co/huihui-ai/Huihui-Kolibri-1-BF16-abliterated-GGUF"
+        }
+      ]
+    },
+    {
+      "rank": 16,
+      "id": "qwen3-30b-a3b-2507-abliterated",
+      "name": "Qwen3 30B A3B 2507 Abliterated",
+      "family": "Qwen3",
+      "note": "30B/3B MoE abliterated, 262k ctx, 42 likes, 145k downloads",
+      "paramsB": 30,
+      "activeParamsB": 3,
+      "contextLength": 262144,
+      "sizeBucket": "mid",
+      "firstSeen": "2025-08-02T05:35:18.000Z",
+      "isNew": false,
+      "bestMeteredApi": null,
+      "hasFlatSub": false,
+      "providers": [],
+      "hfTop": {
+        "id": "mradermacher/Huihui-Qwen3-30B-A3B-Instruct-2507-abliterated-GGUF",
+        "likes": 42,
+        "downloads": 144551,
+        "url": "https://huggingface.co/mradermacher/Huihui-Qwen3-30B-A3B-Instruct-2507-abliterated-GGUF"
+      },
+      "hfVariants": [
+        {
+          "id": "mradermacher/Huihui-Qwen3-30B-A3B-Instruct-2507-abliterated-GGUF",
+          "likes": 42,
+          "downloads": 144551,
+          "trendingScore": 0,
+          "createdAt": "2025-08-02T05:35:18.000Z",
+          "url": "https://huggingface.co/mradermacher/Huihui-Qwen3-30B-A3B-Instruct-2507-abliterated-GGUF"
+        }
+      ]
+    },
+    {
+      "rank": 17,
+      "id": "qwen3-vl-32b-heretic-minimax-h3",
+      "name": "Qwen3 Vl 32B Heretic Minimax H3",
+      "family": "Qwen3",
+      "note": "32B heretic, 450 likes, 0 downloads, ctx not listed",
+      "paramsB": 32,
+      "activeParamsB": null,
+      "contextLength": null,
+      "sizeBucket": "mid",
+      "firstSeen": "2026-08-04T00:36:50.000Z",
+      "isNew": false,
+      "bestMeteredApi": null,
+      "hasFlatSub": false,
+      "providers": [],
+      "hfTop": {
+        "id": "Momoking/Qwen3-VL-32B-Heretic-MiniMax-H3-NVFP4",
+        "likes": 450,
+        "downloads": 0,
+        "url": "https://huggingface.co/Momoking/Qwen3-VL-32B-Heretic-MiniMax-H3-NVFP4"
+      },
+      "hfVariants": [
+        {
+          "id": "Momoking/Qwen3-VL-32B-Heretic-MiniMax-H3-NVFP4",
+          "likes": 450,
+          "downloads": 0,
+          "trendingScore": 2.0999999999999996,
+          "createdAt": "2026-08-07T16:42:58.000Z",
+          "url": "https://huggingface.co/Momoking/Qwen3-VL-32B-Heretic-MiniMax-H3-NVFP4"
+        },
+        {
+          "id": "sakamakismile/Qwen3-VL-32B-Heretic-MiniMax-H3-NVFP4",
+          "likes": 245,
+          "downloads": 0,
+          "trendingScore": 0.7,
+          "createdAt": "2026-08-04T00:36:50.000Z",
+          "url": "https://huggingface.co/sakamakismile/Qwen3-VL-32B-Heretic-MiniMax-H3-NVFP4"
+        }
+      ]
+    },
+    {
+      "rank": 18,
+      "id": "ternary-bonsai-2-27b-uncensored-heretic",
+      "name": "Ternary Bonsai 2 27B Uncensored Heretic",
+      "family": "Ternary",
+      "note": "27B uncensored/heretic, 262k ctx, 164 likes, 23k downloads",
+      "paramsB": 27,
+      "activeParamsB": null,
+      "contextLength": 262144,
+      "sizeBucket": "mid",
+      "firstSeen": "2026-09-18T19:58:23.000Z",
+      "isNew": false,
+      "bestMeteredApi": null,
+      "hasFlatSub": false,
+      "providers": [],
+      "hfTop": {
+        "id": "OS-Software/Ternary-Bonsai-2-27B-Uncensored-Heretic-GGUF",
+        "likes": 164,
+        "downloads": 23112,
+        "url": "https://huggingface.co/OS-Software/Ternary-Bonsai-2-27B-Uncensored-Heretic-GGUF"
+      },
+      "hfVariants": [
+        {
+          "id": "OS-Software/Ternary-Bonsai-2-27B-Uncensored-Heretic-GGUF",
+          "likes": 164,
+          "downloads": 23112,
+          "trendingScore": 0.7,
+          "createdAt": "2026-09-18T19:58:23.000Z",
+          "url": "https://huggingface.co/OS-Software/Ternary-Bonsai-2-27B-Uncensored-Heretic-GGUF"
+        }
+      ]
+    },
+    {
+      "rank": 19,
+      "id": "qwythos-9b-claude-mythos-5-1m-abliterated",
+      "name": "Qwythos 9B Claude Mythos 5 1M Abliterated",
+      "family": "Qwythos",
+      "note": "9.65B abliterated, 1M ctx, 304 likes, 79k downloads",
+      "paramsB": 9.65,
+      "activeParamsB": null,
+      "contextLength": 1048576,
+      "sizeBucket": "compact",
+      "firstSeen": "2026-06-25T17:36:44.000Z",
+      "isNew": false,
+      "bestMeteredApi": null,
+      "hasFlatSub": true,
+      "providers": [
+        {
+          "provider": "Featherless",
+          "modelId": "huihui-ai/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated",
+          "pricingType": "flat_sub",
+          "contextLength": 32768,
+          "inputPerM": null,
+          "outputPerM": null,
+          "blendedPerM": null
+        },
+        {
+          "provider": "Featherless",
+          "modelId": "PandaBryukh7/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated",
+          "pricingType": "flat_sub",
+          "contextLength": 32768,
+          "inputPerM": null,
+          "outputPerM": null,
+          "blendedPerM": null
+        }
+      ],
+      "hfTop": {
+        "id": "huihui-ai/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated-GGUF",
+        "likes": 304,
+        "downloads": 78819,
+        "url": "https://huggingface.co/huihui-ai/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated-GGUF"
+      },
+      "hfVariants": [
+        {
+          "id": "huihui-ai/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated-GGUF",
+          "likes": 304,
+          "downloads": 78819,
+          "trendingScore": 7,
+          "createdAt": "2026-06-25T17:36:44.000Z",
+          "url": "https://huggingface.co/huihui-ai/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated-GGUF"
+        },
+        {
+          "id": "huihui-ai/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated",
+          "likes": 40,
+          "downloads": 659,
+          "trendingScore": 0,
+          "createdAt": "2026-06-26T02:06:22.000Z",
+          "url": "https://huggingface.co/huihui-ai/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated"
+        }
+      ]
+    },
+    {
+      "rank": 20,
+      "id": "qwen2.5-vl-7b-abliterated",
+      "name": "Qwen2.5 Vl 7B Abliterated",
+      "family": "Qwen2.5",
+      "note": "8.29B VL abliterated, 74 likes, 233k downloads, ctx not listed",
+      "paramsB": 8.29,
+      "activeParamsB": null,
+      "contextLength": null,
+      "sizeBucket": "compact",
+      "firstSeen": "2025-02-17T06:27:33.000Z",
+      "isNew": false,
+      "bestMeteredApi": null,
+      "hasFlatSub": false,
+      "providers": [],
+      "hfTop": {
+        "id": "huihui-ai/Qwen2.5-VL-7B-Instruct-abliterated",
+        "likes": 74,
+        "downloads": 233414,
+        "url": "https://huggingface.co/huihui-ai/Qwen2.5-VL-7B-Instruct-abliterated"
+      },
+      "hfVariants": [
+        {
+          "id": "huihui-ai/Qwen2.5-VL-7B-Instruct-abliterated",
+          "likes": 74,
+          "downloads": 233414,
+          "trendingScore": 0,
+          "createdAt": "2025-02-17T06:27:33.000Z",
+          "url": "https://huggingface.co/huihui-ai/Qwen2.5-VL-7B-Instruct-abliterated"
+        }
+      ]
+    },
+    {
+      "rank": 21,
+      "id": "qwen2.5-coder-7b-abliterated",
+      "name": "Qwen2.5 Coder 7B Abliterated",
+      "family": "Qwen2.5",
+      "note": "7B coder abliterated, 32k ctx, 150 likes, 101k downloads",
+      "paramsB": 7,
+      "activeParamsB": null,
+      "contextLength": 32768,
+      "sizeBucket": "compact",
+      "firstSeen": "2024-11-13T21:50:13.000Z",
+      "isNew": false,
+      "bestMeteredApi": null,
+      "hasFlatSub": true,
+      "providers": [
+        {
+          "provider": "Featherless",
+          "modelId": "sci4ai/Qwen2.5-Coder-7B-Abliterated",
+          "pricingType": "flat_sub",
+          "contextLength": 32768,
+          "inputPerM": null,
+          "outputPerM": null,
+          "blendedPerM": null
+        },
+        {
+          "provider": "Featherless",
+          "modelId": "criscar22/Qwen2.5-Coder-7B-Instruct-abliterated",
+          "pricingType": "flat_sub",
+          "contextLength": 32768,
+          "inputPerM": null,
+          "outputPerM": null,
+          "blendedPerM": null
+        }
+      ],
+      "hfTop": {
+        "id": "bartowski/Qwen2.5-Coder-7B-Instruct-abliterated-GGUF",
+        "likes": 150,
+        "downloads": 101281,
+        "url": "https://huggingface.co/bartowski/Qwen2.5-Coder-7B-Instruct-abliterated-GGUF"
+      },
+      "hfVariants": [
+        {
+          "id": "bartowski/Qwen2.5-Coder-7B-Instruct-abliterated-GGUF",
+          "likes": 150,
+          "downloads": 101281,
+          "trendingScore": 3.5,
+          "createdAt": "2024-11-13T21:50:13.000Z",
+          "url": "https://huggingface.co/bartowski/Qwen2.5-Coder-7B-Instruct-abliterated-GGUF"
+        }
+      ]
+    },
+    {
+      "rank": 22,
+      "id": "llama-3.2-8x3b-moe-dark-champion-uncensored-abliterated-18.4b",
+      "name": "Llama 3.2 8X3B Moe Dark Champion Uncensored Abliterated 18.4B",
+      "family": "Llama",
+      "note": "18.4B MoE uncensored/abliterated, 131k ctx, 706 likes, 56k downloads",
+      "paramsB": 18.4,
+      "activeParamsB": null,
+      "contextLength": 131072,
+      "sizeBucket": "compact",
+      "firstSeen": "2024-12-10T13:12:37.000Z",
+      "isNew": false,
+      "bestMeteredApi": null,
+      "hasFlatSub": false,
+      "providers": [],
+      "hfTop": {
+        "id": "DavidAU/Llama-3.2-8X3B-MOE-Dark-Champion-Instruct-uncensored-abliterated-18.4B-GGUF",
+        "likes": 706,
+        "downloads": 55914,
+        "url": "https://huggingface.co/DavidAU/Llama-3.2-8X3B-MOE-Dark-Champion-Instruct-uncensored-abliterated-18.4B-GGUF"
+      },
+      "hfVariants": [
+        {
+          "id": "DavidAU/Llama-3.2-8X3B-MOE-Dark-Champion-Instruct-uncensored-abliterated-18.4B-GGUF",
+          "likes": 706,
+          "downloads": 55914,
+          "trendingScore": 1.4,
+          "createdAt": "2024-12-10T13:12:37.000Z",
+          "url": "https://huggingface.co/DavidAU/Llama-3.2-8X3B-MOE-Dark-Champion-Instruct-uncensored-abliterated-18.4B-GGUF"
+        }
+      ]
+    },
+    {
+      "rank": 23,
+      "id": "llama-3.2-8x4b-moe-v2-dark-champion-uncensored-abliterated-21b",
+      "name": "Llama 3.2 8X4B Moe V2 Dark Champion Uncensored Abliterated 21B",
+      "family": "Llama",
+      "note": "21B MoE uncensored/abliterated, 131k ctx, 175 likes, 11k downloads",
+      "paramsB": 21,
+      "activeParamsB": null,
+      "contextLength": 131072,
+      "sizeBucket": "mid",
+      "firstSeen": "2025-02-12T00:29:33.000Z",
+      "isNew": false,
+      "bestMeteredApi": null,
+      "hasFlatSub": false,
+      "providers": [],
+      "hfTop": {
+        "id": "DavidAU/Llama-3.2-8X4B-MOE-V2-Dark-Champion-Instruct-uncensored-abliterated-21B-GGUF",
+        "likes": 175,
+        "downloads": 10960,
+        "url": "https://huggingface.co/DavidAU/Llama-3.2-8X4B-MOE-V2-Dark-Champion-Instruct-uncensored-abliterated-21B-GGUF"
+      },
+      "hfVariants": [
+        {
+          "id": "DavidAU/Llama-3.2-8X4B-MOE-V2-Dark-Champion-Instruct-uncensored-abliterated-21B-GGUF",
+          "likes": 175,
+          "downloads": 10960,
+          "trendingScore": 0,
+          "createdAt": "2025-02-12T00:29:33.000Z",
+          "url": "https://huggingface.co/DavidAU/Llama-3.2-8X4B-MOE-V2-Dark-Champion-Instruct-uncensored-abliterated-21B-GGUF"
+        }
+      ]
+    },
+    {
+      "rank": 24,
+      "id": "spark-x2.6-4b-abliterated-fit",
+      "name": "Spark X2.6 4B Abliterated Fit",
+      "family": "Spark",
+      "note": "4B abliterated, 1M ctx, 51 likes, 33k downloads",
+      "paramsB": 4,
+      "activeParamsB": null,
+      "contextLength": 1048576,
+      "sizeBucket": "compact",
+      "firstSeen": "2026-10-22T03:44:54.000Z",
+      "isNew": false,
+      "bestMeteredApi": null,
+      "hasFlatSub": false,
+      "providers": [],
+      "hfTop": {
+        "id": "SC117/Spark-X2.6-4B-abliterated-FIT-GGUF",
+        "likes": 51,
+        "downloads": 32624,
+        "url": "https://huggingface.co/SC117/Spark-X2.6-4B-abliterated-FIT-GGUF"
+      },
+      "hfVariants": [
+        {
+          "id": "SC117/Spark-X2.6-4B-abliterated-FIT-GGUF",
+          "likes": 51,
+          "downloads": 32624,
+          "trendingScore": 1.4,
+          "createdAt": "2026-10-22T03:44:54.000Z",
+          "url": "https://huggingface.co/SC117/Spark-X2.6-4B-abliterated-FIT-GGUF"
+        }
+      ]
+    },
+    {
+      "rank": 25,
+      "id": "qwen3-14b-abliterated",
+      "name": "Qwen3 14B Abliterated",
+      "family": "Qwen3",
+      "note": "14B abliterated, 40k ctx, 112 likes, 1k downloads",
+      "paramsB": 14,
+      "activeParamsB": null,
+      "contextLength": 40960,
+      "sizeBucket": "compact",
+      "firstSeen": "2025-07-05T03:45:02.000Z",
+      "isNew": false,
+      "bestMeteredApi": null,
+      "hasFlatSub": true,
+      "providers": [
+        {
+          "provider": "Featherless",
+          "modelId": "mlabonne/Qwen3-14B-abliterated",
+          "pricingType": "flat_sub",
+          "contextLength": 32768,
+          "inputPerM": null,
+          "outputPerM": null,
+          "blendedPerM": null
+        },
+        {
+          "provider": "Featherless",
+          "modelId": "RootMonsteR/Qwen3-14B-Abliterated",
+          "pricingType": "flat_sub",
+          "contextLength": 32768,
+          "inputPerM": null,
+          "outputPerM": null,
+          "blendedPerM": null
+        },
+        {
+          "provider": "Featherless",
+          "modelId": "huihui-ai/Qwen3-14B-abliterated",
+          "pricingType": "flat_sub",
+          "contextLength": 32768,
+          "inputPerM": null,
+          "outputPerM": null,
+          "blendedPerM": null
+        },
+        {
+          "provider": "Featherless",
+          "modelId": "DuoNeural/Qwen3-14B-Abliterated",
+          "pricingType": "flat_sub",
+          "contextLength": 32768,
+          "inputPerM": null,
+          "outputPerM": null,
+          "blendedPerM": null
+        }
+      ],
+      "hfTop": {
+        "id": "richardyoung/Qwen3-14B-abliterated-GGUF",
+        "likes": 112,
+        "downloads": 1043,
+        "url": "https://huggingface.co/richardyoung/Qwen3-14B-abliterated-GGUF"
+      },
+      "hfVariants": [
+        {
+          "id": "richardyoung/Qwen3-14B-abliterated-GGUF",
+          "likes": 112,
+          "downloads": 1043,
+          "trendingScore": 4.199999999999999,
+          "createdAt": "2025-12-01T23:20:46.000Z",
+          "url": "https://huggingface.co/richardyoung/Qwen3-14B-abliterated-GGUF"
+        }
+      ]
+    },
+    {
+      "rank": 26,
+      "id": "qwen3-8b-abliterated-v2",
+      "name": "Qwen3 8B Abliterated V2",
+      "family": "Qwen3",
+      "note": "8.19B abliterated v2, 32k ctx, 103 likes, 19k downloads",
+      "paramsB": 8.19,
+      "activeParamsB": null,
+      "contextLength": 32768,
+      "sizeBucket": "compact",
+      "firstSeen": "2025-06-18T15:24:27.000Z",
+      "isNew": false,
+      "bestMeteredApi": null,
+      "hasFlatSub": true,
+      "providers": [
+        {
+          "provider": "Featherless",
+          "modelId": "huihui-ai/Huihui-Qwen3-8B-abliterated-v2",
+          "pricingType": "flat_sub",
+          "contextLength": 32768,
+          "inputPerM": null,
+          "outputPerM": null,
+          "blendedPerM": null
+        }
+      ],
+      "hfTop": {
+        "id": "huihui-ai/Huihui-Qwen3-8B-abliterated-v2",
+        "likes": 103,
+        "downloads": 19420,
+        "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3-8B-abliterated-v2"
+      },
+      "hfVariants": [
+        {
+          "id": "huihui-ai/Huihui-Qwen3-8B-abliterated-v2",
+          "likes": 103,
+          "downloads": 19420,
+          "trendingScore": 1.4,
+          "createdAt": "2025-06-18T15:24:27.000Z",
+          "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3-8B-abliterated-v2"
+        }
+      ]
+    },
+    {
+      "rank": 27,
+      "id": "neuraldaredevil-8b-abliterated",
+      "name": "Neuraldaredevil 8B Abliterated",
+      "family": "Neuraldaredevil",
+      "note": "8.03B abliterated, 8k ctx, 303 likes, 14k downloads",
+      "paramsB": 8.03,
+      "activeParamsB": null,
+      "contextLength": 8192,
+      "sizeBucket": "compact",
+      "firstSeen": "2024-01-01T00:00:00.000Z",
+      "isNew": false,
+      "bestMeteredApi": {
+        "provider": "NanoGPT",
+        "modelId": "mlabonne/NeuralDaredevil-8B-abliterated",
+        "inputPerM": 0.44,
+        "outputPerM": 0.44,
+        "blendedPerM": 0.44,
+        "contextLength": 8192
+      },
+      "hasFlatSub": true,
+      "providers": [
+        {
+          "provider": "NanoGPT",
+          "modelId": "mlabonne/NeuralDaredevil-8B-abliterated",
+          "pricingType": "metered",
+          "contextLength": 8192,
+          "inputPerM": 0.44,
+          "outputPerM": 0.44,
+          "blendedPerM": 0.44
+        },
+        {
+          "provider": "Featherless",
+          "modelId": "mlabonne/NeuralDaredevil-8B-abliterated",
+          "pricingType": "flat_sub",
+          "contextLength": 8192,
+          "inputPerM": null,
+          "outputPerM": null,
+          "blendedPerM": null
+        }
+      ],
+      "hfTop": {
+        "id": "mlabonne/NeuralDaredevil-8B-abliterated",
+        "likes": 303,
+        "downloads": 13990,
+        "url": "https://huggingface.co/mlabonne/NeuralDaredevil-8B-abliterated"
+      },
+      "hfVariants": [
+        {
+          "id": "mlabonne/NeuralDaredevil-8B-abliterated",
+          "likes": 303,
+          "downloads": 13990,
+          "trendingScore": 0,
+          "createdAt": "2024-05-27T19:33:23.000Z",
+          "url": "https://huggingface.co/mlabonne/NeuralDaredevil-8B-abliterated"
+        }
+      ]
+    },
+    {
+      "rank": 28,
+      "id": "qwen3-vl-8b-abliterated",
+      "name": "Qwen3 Vl 8B Abliterated",
+      "family": "Qwen3",
+      "note": "8.77B VL abliterated, 248 likes, 16k downloads, ctx not listed",
+      "paramsB": 8.77,
+      "activeParamsB": null,
+      "contextLength": null,
+      "sizeBucket": "compact",
+      "firstSeen": "2025-10-16T08:39:12.000Z",
+      "isNew": false,
+      "bestMeteredApi": null,
+      "hasFlatSub": false,
+      "providers": [],
+      "hfTop": {
+        "id": "huihui-ai/Huihui-Qwen3-VL-8B-Instruct-abliterated",
+        "likes": 248,
+        "downloads": 15661,
+        "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3-VL-8B-Instruct-abliterated"
+      },
+      "hfVariants": [
+        {
+          "id": "huihui-ai/Huihui-Qwen3-VL-8B-Instruct-abliterated",
+          "likes": 248,
+          "downloads": 15661,
+          "trendingScore": 2.8,
+          "createdAt": "2025-10-16T08:39:12.000Z",
+          "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3-VL-8B-Instruct-abliterated"
+        }
+      ]
+    },
+    {
+      "rank": 29,
+      "id": "l3.2-rogue-creative-uncensored-abliterated-7b",
+      "name": "L3.2 Rogue Creative Uncensored Abliterated 7B",
+      "family": "L3.2",
+      "note": "7B uncensored/abliterated, 131k ctx, 181 likes, 9k downloads",
+      "paramsB": 7,
+      "activeParamsB": null,
+      "contextLength": 131072,
+      "sizeBucket": "compact",
+      "firstSeen": "2024-10-28T10:09:51.000Z",
+      "isNew": false,
+      "bestMeteredApi": null,
+      "hasFlatSub": false,
+      "providers": [],
+      "hfTop": {
+        "id": "DavidAU/L3.2-Rogue-Creative-Instruct-Uncensored-Abliterated-7B-GGUF",
+        "likes": 181,
+        "downloads": 9045,
+        "url": "https://huggingface.co/DavidAU/L3.2-Rogue-Creative-Instruct-Uncensored-Abliterated-7B-GGUF"
+      },
+      "hfVariants": [
+        {
+          "id": "DavidAU/L3.2-Rogue-Creative-Instruct-Uncensored-Abliterated-7B-GGUF",
+          "likes": 181,
+          "downloads": 9045,
+          "trendingScore": 0,
+          "createdAt": "2024-10-28T10:09:51.000Z",
+          "url": "https://huggingface.co/DavidAU/L3.2-Rogue-Creative-Instruct-Uncensored-Abliterated-7B-GGUF"
+        }
+      ]
+    },
+    {
+      "rank": 30,
+      "id": "qwen3-vl-4b-abliterated",
+      "name": "Qwen3 Vl 4B Abliterated",
+      "family": "Qwen3",
+      "note": "4.44B VL abliterated, 32k ctx, 133 likes, 6.7k downloads",
+      "paramsB": 4.44,
+      "activeParamsB": null,
+      "contextLength": 32768,
+      "sizeBucket": "compact",
+      "firstSeen": "2025-10-16T08:29:08.000Z",
+      "isNew": false,
+      "bestMeteredApi": null,
+      "hasFlatSub": true,
+      "providers": [
+        {
+          "provider": "Featherless",
+          "modelId": "huihui-ai/Huihui-Qwen3-VL-4B-Instruct-abliterated",
+          "pricingType": "flat_sub",
+          "contextLength": 32768,
+          "inputPerM": null,
+          "outputPerM": null,
+          "blendedPerM": null
+        }
+      ],
+      "hfTop": {
+        "id": "huihui-ai/Huihui-Qwen3-VL-4B-Instruct-abliterated",
+        "likes": 133,
+        "downloads": 6661,
+        "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3-VL-4B-Instruct-abliterated"
+      },
+      "hfVariants": [
+        {
+          "id": "huihui-ai/Huihui-Qwen3-VL-4B-Instruct-abliterated",
+          "likes": 133,
+          "downloads": 6661,
+          "trendingScore": 1.4,
+          "createdAt": "2025-10-16T08:29:08.000Z",
+          "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3-VL-4B-Instruct-abliterated"
+        }
+      ]
+    },
+    {
+      "rank": 31,
       "id": "kimi-k3.1-pro",
       "name": "Kimi K3.1 Pro",
       "family": "Kimi",
-      "note": "2.78T weights; hosted on NanoGPT, RedPill, Venice",
+      "note": "2.78T weights; hosted on NanoGPT, Venice, RedPill",
       "paramsB": 2780.1,
       "activeParamsB": null,
       "contextLength": 1048576,
@@ -82,6 +1197,15 @@
           "blendedPerM": 2
         },
         {
+          "provider": "Venice",
+          "modelId": "obliteratus-kimi-k3-1-pro",
+          "pricingType": "metered",
+          "contextLength": 1000000,
+          "inputPerM": 1,
+          "outputPerM": 5,
+          "blendedPerM": 2
+        },
+        {
           "provider": "NanoGPT",
           "modelId": "TEE/kimi-k3.1-pro-uncensored",
           "pricingType": "metered",
@@ -104,15 +1228,6 @@
           "modelId": "phala/kimi-k3.1-pro-uncensored",
           "pricingType": "metered",
           "contextLength": 1048576,
-          "inputPerM": 2,
-          "outputPerM": 10,
-          "blendedPerM": 4
-        },
-        {
-          "provider": "Venice",
-          "modelId": "obliteratus-kimi-k3-1-pro",
-          "pricingType": "metered",
-          "contextLength": 1000000,
           "inputPerM": 2,
           "outputPerM": 10,
           "blendedPerM": 4
@@ -153,7 +1268,7 @@
       ]
     },
     {
-      "rank": 2,
+      "rank": 32,
       "id": "kimi-k3",
       "name": "Kimi K3",
       "family": "Kimi",
@@ -193,11 +1308,11 @@
       ]
     },
     {
-      "rank": 3,
+      "rank": 33,
       "id": "deepseek-v4.1-flash-1017",
       "name": "DeepSeek V4.1 Flash 1017",
       "family": "DeepSeek",
-      "note": "763B weights; hosted on NanoGPT, RedPill, Venice",
+      "note": "763B weights; hosted on Venice, NanoGPT, RedPill",
       "paramsB": 763.2,
       "activeParamsB": null,
       "contextLength": 1048576,
@@ -205,18 +1320,36 @@
       "firstSeen": "2026-10-18T13:34:32.000Z",
       "isNew": false,
       "bestMeteredApi": {
-        "provider": "NanoGPT",
-        "modelId": "deepseek/deepseek-v4.1-flash-1017-abliterated",
-        "inputPerM": 0.1875,
-        "outputPerM": 0.75,
-        "blendedPerM": 0.328125,
+        "provider": "Venice",
+        "modelId": "deepseek-v4-1-flash-1017-uncensored",
+        "inputPerM": 0.165,
+        "outputPerM": 0.66,
+        "blendedPerM": 0.28875,
         "contextLength": 1000000
       },
       "hasFlatSub": false,
       "providers": [
         {
+          "provider": "Venice",
+          "modelId": "deepseek-v4-1-flash-1017-uncensored",
+          "pricingType": "metered",
+          "contextLength": 1000000,
+          "inputPerM": 0.165,
+          "outputPerM": 0.66,
+          "blendedPerM": 0.28875
+        },
+        {
           "provider": "NanoGPT",
           "modelId": "deepseek/deepseek-v4.1-flash-1017-abliterated",
+          "pricingType": "metered",
+          "contextLength": 1000000,
+          "inputPerM": 0.1875,
+          "outputPerM": 0.75,
+          "blendedPerM": 0.328125
+        },
+        {
+          "provider": "Venice",
+          "modelId": "e2ee-deepseek-v4-1-flash-1017-abliterated",
           "pricingType": "metered",
           "contextLength": 1000000,
           "inputPerM": 0.1875,
@@ -258,24 +1391,6 @@
           "inputPerM": 0.3135,
           "outputPerM": 1.254,
           "blendedPerM": 0.548625
-        },
-        {
-          "provider": "Venice",
-          "modelId": "deepseek-v4-1-flash-1017-uncensored",
-          "pricingType": "metered",
-          "contextLength": 1000000,
-          "inputPerM": 0.33,
-          "outputPerM": 1.32,
-          "blendedPerM": 0.5775
-        },
-        {
-          "provider": "Venice",
-          "modelId": "e2ee-deepseek-v4-1-flash-1017-abliterated",
-          "pricingType": "metered",
-          "contextLength": 1000000,
-          "inputPerM": 0.375,
-          "outputPerM": 1.5,
-          "blendedPerM": 0.65625
         }
       ],
       "hfTop": {
@@ -328,7 +1443,7 @@
       ]
     },
     {
-      "rank": 4,
+      "rank": 34,
       "id": "deepseek-v4.1-flash-1214",
       "name": "DeepSeek V4.1 Flash 1214",
       "family": "DeepSeek",
@@ -359,6 +1474,15 @@
           "blendedPerM": 0.125
         },
         {
+          "provider": "Venice",
+          "modelId": "deepseek-v4-1-flash-1214-unrestricted",
+          "pricingType": "metered",
+          "contextLength": 1000000,
+          "inputPerM": 0.075,
+          "outputPerM": 0.3,
+          "blendedPerM": 0.13125
+        },
+        {
           "provider": "NanoGPT",
           "modelId": "openuncensored/deepseek-v4.1-flash-1214-uncensored",
           "pricingType": "metered",
@@ -372,15 +1496,6 @@
           "modelId": "dealignai/deepseek-v4.1-flash-1214-uncensored",
           "pricingType": "metered",
           "contextLength": 262144,
-          "inputPerM": 0.15,
-          "outputPerM": 0.6,
-          "blendedPerM": 0.2625
-        },
-        {
-          "provider": "Venice",
-          "modelId": "deepseek-v4-1-flash-1214-unrestricted",
-          "pricingType": "metered",
-          "contextLength": 1000000,
           "inputPerM": 0.15,
           "outputPerM": 0.6,
           "blendedPerM": 0.2625
@@ -532,7 +1647,7 @@
       ]
     },
     {
-      "rank": 5,
+      "rank": 35,
       "id": "glm-5.3",
       "name": "GLM-5.3",
       "family": "GLM",
@@ -625,11 +1740,11 @@
       ]
     },
     {
-      "rank": 6,
+      "rank": 36,
       "id": "deepseek-v4.1-flash",
       "name": "DeepSeek V4.1 Flash",
       "family": "DeepSeek",
-      "note": "763B weights; hosted on NanoGPT, Venice",
+      "note": "763B weights; hosted on Venice, NanoGPT",
       "paramsB": 763.2,
       "activeParamsB": null,
       "contextLength": 1048576,
@@ -637,15 +1752,24 @@
       "firstSeen": "2026-09-11T16:56:55.000Z",
       "isNew": false,
       "bestMeteredApi": {
-        "provider": "NanoGPT",
-        "modelId": "deepseek/deepseek-v4.1-flash-abliterated",
-        "inputPerM": 0.22,
-        "outputPerM": 0.836,
-        "blendedPerM": 0.374,
-        "contextLength": 262144
+        "provider": "Venice",
+        "modelId": "deepseek-v4-1-flash-uncensored",
+        "inputPerM": 0.165,
+        "outputPerM": 0.66,
+        "blendedPerM": 0.28875,
+        "contextLength": 1000000
       },
       "hasFlatSub": false,
       "providers": [
+        {
+          "provider": "Venice",
+          "modelId": "deepseek-v4-1-flash-uncensored",
+          "pricingType": "metered",
+          "contextLength": 1000000,
+          "inputPerM": 0.165,
+          "outputPerM": 0.66,
+          "blendedPerM": 0.28875
+        },
         {
           "provider": "NanoGPT",
           "modelId": "deepseek/deepseek-v4.1-flash-abliterated",
@@ -663,15 +1787,6 @@
           "inputPerM": 0.3135,
           "outputPerM": 1.254,
           "blendedPerM": 0.548625
-        },
-        {
-          "provider": "Venice",
-          "modelId": "deepseek-v4-1-flash-uncensored",
-          "pricingType": "metered",
-          "contextLength": 1000000,
-          "inputPerM": 0.33,
-          "outputPerM": 1.32,
-          "blendedPerM": 0.5775
         }
       ],
       "hfTop": {
@@ -700,7 +1815,7 @@
       ]
     },
     {
-      "rank": 7,
+      "rank": 37,
       "id": "mistral-large-4",
       "name": "Mistral Large 4",
       "family": "Mistral",
@@ -740,7 +1855,7 @@
       ]
     },
     {
-      "rank": 8,
+      "rank": 38,
       "id": "glm-5.2",
       "name": "GLM-5.2",
       "family": "GLM",
@@ -772,7 +1887,7 @@
       ]
     },
     {
-      "rank": 9,
+      "rank": 39,
       "id": "glm-5.4",
       "name": "GLM-5.4",
       "family": "GLM",
@@ -788,16 +1903,16 @@
       "providers": [],
       "hfTop": {
         "id": "aimlapi/GLM-5.4-Uncensored-Abliterated-GGUF",
-        "likes": 12,
+        "likes": 14,
         "downloads": 0,
         "url": "https://huggingface.co/aimlapi/GLM-5.4-Uncensored-Abliterated-GGUF"
       },
       "hfVariants": [
         {
           "id": "aimlapi/GLM-5.4-Uncensored-Abliterated-GGUF",
-          "likes": 12,
+          "likes": 14,
           "downloads": 0,
-          "trendingScore": 7,
+          "trendingScore": 8.399999999999999,
           "createdAt": "2026-12-23T16:28:44.000Z",
           "url": "https://huggingface.co/aimlapi/GLM-5.4-Uncensored-Abliterated-GGUF"
         },
@@ -812,51 +1927,11 @@
       ]
     },
     {
-      "rank": 10,
-      "id": "ling-3.2-flash-abliterated",
-      "name": "Ling 3.2 Flash Abliterated",
-      "family": "Ling",
-      "note": "573B weights; weights on Hugging Face",
-      "paramsB": 572.6,
-      "activeParamsB": null,
-      "contextLength": 262144,
-      "sizeBucket": "frontier",
-      "firstSeen": "2026-12-08T02:48:39.000Z",
-      "isNew": false,
-      "bestMeteredApi": null,
-      "hasFlatSub": false,
-      "providers": [],
-      "hfTop": {
-        "id": "orcarouter/Ling-3.2-flash-abliterated-GGUF",
-        "likes": 9,
-        "downloads": 6418,
-        "url": "https://huggingface.co/orcarouter/Ling-3.2-flash-abliterated-GGUF"
-      },
-      "hfVariants": [
-        {
-          "id": "orcarouter/Ling-3.2-flash-abliterated-GGUF",
-          "likes": 9,
-          "downloads": 6418,
-          "trendingScore": 0.7,
-          "createdAt": "2026-12-08T18:52:00.000Z",
-          "url": "https://huggingface.co/orcarouter/Ling-3.2-flash-abliterated-GGUF"
-        },
-        {
-          "id": "orcarouter/Ling-3.2-flash-abliterated",
-          "likes": 9,
-          "downloads": 74,
-          "trendingScore": 0,
-          "createdAt": "2026-12-08T02:48:39.000Z",
-          "url": "https://huggingface.co/orcarouter/Ling-3.2-flash-abliterated"
-        }
-      ]
-    },
-    {
-      "rank": 11,
+      "rank": 40,
       "id": "glm-5.3-flash",
       "name": "GLM-5.3 Flash",
       "family": "GLM",
-      "note": "348B weights; hosted on NanoGPT, Chutes, Venice",
+      "note": "348B weights; hosted on Venice, NanoGPT, Chutes",
       "paramsB": 347.9,
       "activeParamsB": null,
       "contextLength": 1048576,
@@ -864,15 +1939,24 @@
       "firstSeen": "2026-07-29T00:00:00.000Z",
       "isNew": false,
       "bestMeteredApi": {
-        "provider": "NanoGPT",
-        "modelId": "z-ai/glm-5.3-flash-cybersecurity",
-        "inputPerM": 0.15,
-        "outputPerM": 0.5,
-        "blendedPerM": 0.2375,
+        "provider": "Venice",
+        "modelId": "glm-5-3-flash-uncensored",
+        "inputPerM": 0.0825,
+        "outputPerM": 0.275,
+        "blendedPerM": 0.130625,
         "contextLength": 1048576
       },
       "hasFlatSub": false,
       "providers": [
+        {
+          "provider": "Venice",
+          "modelId": "glm-5-3-flash-uncensored",
+          "pricingType": "metered",
+          "contextLength": 1048576,
+          "inputPerM": 0.0825,
+          "outputPerM": 0.275,
+          "blendedPerM": 0.130625
+        },
         {
           "provider": "NanoGPT",
           "modelId": "z-ai/glm-5.3-flash-cybersecurity",
@@ -903,15 +1987,6 @@
         {
           "provider": "Chutes",
           "modelId": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
-          "pricingType": "metered",
-          "contextLength": 1048576,
-          "inputPerM": 0.165,
-          "outputPerM": 0.55,
-          "blendedPerM": 0.26125
-        },
-        {
-          "provider": "Venice",
-          "modelId": "glm-5-3-flash-uncensored",
           "pricingType": "metered",
           "contextLength": 1048576,
           "inputPerM": 0.165,
@@ -995,7 +2070,7 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 41,
       "id": "deepseek-v4-flash",
       "name": "DeepSeek V4 Flash",
       "family": "DeepSeek",
@@ -1059,7 +2134,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 42,
       "id": "deepseek-v4-flash-0731",
       "name": "DeepSeek V4 Flash 0731",
       "family": "DeepSeek",
@@ -1091,71 +2166,7 @@
       ]
     },
     {
-      "rank": 14,
-      "id": "ernie-5.5-flash-base-abliterated",
-      "name": "Ernie 5.5 Flash Base Abliterated",
-      "family": "Ernie",
-      "note": "286B weights; weights on Hugging Face",
-      "paramsB": 286.2,
-      "activeParamsB": null,
-      "contextLength": 1048576,
-      "sizeBucket": "frontier",
-      "firstSeen": "2026-11-09T03:14:32.000Z",
-      "isNew": false,
-      "bestMeteredApi": null,
-      "hasFlatSub": false,
-      "providers": [],
-      "hfTop": {
-        "id": "orcarouter/ERNIE-5.5-Flash-Base-abliterated-GGUF",
-        "likes": 24,
-        "downloads": 2134,
-        "url": "https://huggingface.co/orcarouter/ERNIE-5.5-Flash-Base-abliterated-GGUF"
-      },
-      "hfVariants": [
-        {
-          "id": "orcarouter/ERNIE-5.5-Flash-Base-abliterated-GGUF",
-          "likes": 24,
-          "downloads": 2134,
-          "trendingScore": 0,
-          "createdAt": "2026-11-09T03:14:32.000Z",
-          "url": "https://huggingface.co/orcarouter/ERNIE-5.5-Flash-Base-abliterated-GGUF"
-        }
-      ]
-    },
-    {
-      "rank": 15,
-      "id": "minimax-m3.1-flash-abliterated",
-      "name": "Minimax M3.1 Flash Abliterated",
-      "family": "Minimax",
-      "note": "221B weights; weights on Hugging Face",
-      "paramsB": 220.5,
-      "activeParamsB": null,
-      "contextLength": 1048576,
-      "sizeBucket": "frontier",
-      "firstSeen": "2026-10-31T04:00:41.000Z",
-      "isNew": false,
-      "bestMeteredApi": null,
-      "hasFlatSub": false,
-      "providers": [],
-      "hfTop": {
-        "id": "orcarouter/MiniMax-M3.1-Flash-abliterated-GGUF",
-        "likes": 46,
-        "downloads": 10132,
-        "url": "https://huggingface.co/orcarouter/MiniMax-M3.1-Flash-abliterated-GGUF"
-      },
-      "hfVariants": [
-        {
-          "id": "orcarouter/MiniMax-M3.1-Flash-abliterated-GGUF",
-          "likes": 46,
-          "downloads": 10132,
-          "trendingScore": 0,
-          "createdAt": "2026-10-31T04:00:41.000Z",
-          "url": "https://huggingface.co/orcarouter/MiniMax-M3.1-Flash-abliterated-GGUF"
-        }
-      ]
-    },
-    {
-      "rank": 16,
+      "rank": 43,
       "id": "qwen3.8-flash-next",
       "name": "Qwen3.8 Flash Next",
       "family": "Qwen",
@@ -1243,7 +2254,7 @@
       ]
     },
     {
-      "rank": 17,
+      "rank": 44,
       "id": "qwen3-235b-a22b",
       "name": "Qwen3 235B-A22B",
       "family": "Qwen",
@@ -1275,7 +2286,7 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 45,
       "id": "ling-3.0-flash-abliterated-apex",
       "name": "Ling 3.0 Flash Abliterated Apex",
       "family": "Ling",
@@ -1307,71 +2318,7 @@
       ]
     },
     {
-      "rank": 19,
-      "id": "gpt-oss-120b-abliterated-i1",
-      "name": "Gpt Oss 120B Abliterated I1",
-      "family": "Gpt",
-      "note": "120B weights; weights on Hugging Face",
-      "paramsB": 120,
-      "activeParamsB": null,
-      "contextLength": 131072,
-      "sizeBucket": "frontier",
-      "firstSeen": "2026-04-23T23:48:40.000Z",
-      "isNew": false,
-      "bestMeteredApi": null,
-      "hasFlatSub": false,
-      "providers": [],
-      "hfTop": {
-        "id": "mradermacher/gpt-oss-120b-abliterated-i1-GGUF",
-        "likes": 14,
-        "downloads": 250766,
-        "url": "https://huggingface.co/mradermacher/gpt-oss-120b-abliterated-i1-GGUF"
-      },
-      "hfVariants": [
-        {
-          "id": "mradermacher/gpt-oss-120b-abliterated-i1-GGUF",
-          "likes": 14,
-          "downloads": 250766,
-          "trendingScore": 0,
-          "createdAt": "2026-04-23T23:48:40.000Z",
-          "url": "https://huggingface.co/mradermacher/gpt-oss-120b-abliterated-i1-GGUF"
-        }
-      ]
-    },
-    {
-      "rank": 20,
-      "id": "laguna-s-2.1-uncensored-apex",
-      "name": "Laguna S 2.1 Uncensored Apex",
-      "family": "Laguna",
-      "note": "118B weights; weights on Hugging Face",
-      "paramsB": 117.6,
-      "activeParamsB": null,
-      "contextLength": 1048576,
-      "sizeBucket": "frontier",
-      "firstSeen": "2026-07-26T04:04:50.000Z",
-      "isNew": false,
-      "bestMeteredApi": null,
-      "hasFlatSub": false,
-      "providers": [],
-      "hfTop": {
-        "id": "SC117/Laguna-S-2.1-Uncensored-APEX-GGUF",
-        "likes": 22,
-        "downloads": 3365,
-        "url": "https://huggingface.co/SC117/Laguna-S-2.1-Uncensored-APEX-GGUF"
-      },
-      "hfVariants": [
-        {
-          "id": "SC117/Laguna-S-2.1-Uncensored-APEX-GGUF",
-          "likes": 22,
-          "downloads": 3365,
-          "trendingScore": 0,
-          "createdAt": "2026-07-26T04:04:50.000Z",
-          "url": "https://huggingface.co/SC117/Laguna-S-2.1-Uncensored-APEX-GGUF"
-        }
-      ]
-    },
-    {
-      "rank": 21,
+      "rank": 46,
       "id": "laguna-s-2.1-uncensored",
       "name": "Laguna S 2.1 Uncensored",
       "family": "Laguna",
@@ -1403,71 +2350,7 @@
       ]
     },
     {
-      "rank": 22,
-      "id": "laguna-s-2.1-abliterated",
-      "name": "Laguna S 2.1 Abliterated",
-      "family": "Laguna",
-      "note": "118B weights; weights on Hugging Face",
-      "paramsB": 117.6,
-      "activeParamsB": null,
-      "contextLength": 262144,
-      "sizeBucket": "frontier",
-      "firstSeen": "2026-07-30T16:40:39.000Z",
-      "isNew": false,
-      "bestMeteredApi": null,
-      "hasFlatSub": false,
-      "providers": [],
-      "hfTop": {
-        "id": "huihui-ai/Huihui-Laguna-S-2.1-abliterated-GGUF",
-        "likes": 15,
-        "downloads": 3618,
-        "url": "https://huggingface.co/huihui-ai/Huihui-Laguna-S-2.1-abliterated-GGUF"
-      },
-      "hfVariants": [
-        {
-          "id": "huihui-ai/Huihui-Laguna-S-2.1-abliterated-GGUF",
-          "likes": 15,
-          "downloads": 3618,
-          "trendingScore": 0,
-          "createdAt": "2026-07-30T16:40:39.000Z",
-          "url": "https://huggingface.co/huihui-ai/Huihui-Laguna-S-2.1-abliterated-GGUF"
-        }
-      ]
-    },
-    {
-      "rank": 23,
-      "id": "mistral-small-4-119b-2603-obliterated",
-      "name": "Mistral Small 4 119B 2603 Obliterated",
-      "family": "Mistral",
-      "note": "119B weights; weights on Hugging Face",
-      "paramsB": 119,
-      "activeParamsB": null,
-      "contextLength": 1048576,
-      "sizeBucket": "frontier",
-      "firstSeen": "2026-03-21T15:42:18.000Z",
-      "isNew": false,
-      "bestMeteredApi": null,
-      "hasFlatSub": false,
-      "providers": [],
-      "hfTop": {
-        "id": "jenerallee78/Mistral-Small-4-119B-2603-obliterated-Q4_K_M-GGUF",
-        "likes": 9,
-        "downloads": 2446,
-        "url": "https://huggingface.co/jenerallee78/Mistral-Small-4-119B-2603-obliterated-Q4_K_M-GGUF"
-      },
-      "hfVariants": [
-        {
-          "id": "jenerallee78/Mistral-Small-4-119B-2603-obliterated-Q4_K_M-GGUF",
-          "likes": 9,
-          "downloads": 2446,
-          "trendingScore": 0,
-          "createdAt": "2026-03-21T15:42:18.000Z",
-          "url": "https://huggingface.co/jenerallee78/Mistral-Small-4-119B-2603-obliterated-Q4_K_M-GGUF"
-        }
-      ]
-    },
-    {
-      "rank": 24,
+      "rank": 47,
       "id": "qwen3.5-122b-a10b",
       "name": "Qwen3.5 122B-A10B",
       "family": "Qwen",
@@ -1507,39 +2390,7 @@
       ]
     },
     {
-      "rank": 25,
-      "id": "nemochonk-nano-95b-a7b-abliterated-apex",
-      "name": "Nemochonk Nano 95B A7B Abliterated Apex",
-      "family": "Nemochonk",
-      "note": "MoE 95B total / 7B active; weights on Hugging Face",
-      "paramsB": 95,
-      "activeParamsB": 7,
-      "contextLength": 1048576,
-      "sizeBucket": "mid",
-      "firstSeen": "2026-12-18T13:09:17.000Z",
-      "isNew": false,
-      "bestMeteredApi": null,
-      "hasFlatSub": false,
-      "providers": [],
-      "hfTop": {
-        "id": "mudler/NemoChonk-Nano-95B-A7B-Abliterated-APEX-GGUF",
-        "likes": 9,
-        "downloads": 42211,
-        "url": "https://huggingface.co/mudler/NemoChonk-Nano-95B-A7B-Abliterated-APEX-GGUF"
-      },
-      "hfVariants": [
-        {
-          "id": "mudler/NemoChonk-Nano-95B-A7B-Abliterated-APEX-GGUF",
-          "likes": 9,
-          "downloads": 42211,
-          "trendingScore": 6.3,
-          "createdAt": "2026-12-18T13:09:17.000Z",
-          "url": "https://huggingface.co/mudler/NemoChonk-Nano-95B-A7B-Abliterated-APEX-GGUF"
-        }
-      ]
-    },
-    {
-      "rank": 26,
+      "rank": 48,
       "id": "nemochonk-nano-95b-a7b-obliterated",
       "name": "Nemochonk Nano 95B A7B Obliterated",
       "family": "Nemochonk",
@@ -1571,71 +2422,7 @@
       ]
     },
     {
-      "rank": 27,
-      "id": "ai-qwen3-coder-next-abliterated",
-      "name": "Ai Qwen3 Coder Next Abliterated",
-      "family": "Ai",
-      "note": "79.7B weights; weights on Hugging Face",
-      "paramsB": 79.7,
-      "activeParamsB": null,
-      "contextLength": 262144,
-      "sizeBucket": "mid",
-      "firstSeen": "2026-02-09T16:07:38.000Z",
-      "isNew": false,
-      "bestMeteredApi": null,
-      "hasFlatSub": false,
-      "providers": [],
-      "hfTop": {
-        "id": "bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF",
-        "likes": 57,
-        "downloads": 159868,
-        "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF"
-      },
-      "hfVariants": [
-        {
-          "id": "bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF",
-          "likes": 57,
-          "downloads": 159868,
-          "trendingScore": 3.5,
-          "createdAt": "2026-02-09T16:07:38.000Z",
-          "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF"
-        }
-      ]
-    },
-    {
-      "rank": 28,
-      "id": "kolibri-1-bf16-abliterated",
-      "name": "Kolibri 1 Bf16 Abliterated",
-      "family": "Kolibri",
-      "note": "78.1B weights; weights on Hugging Face",
-      "paramsB": 78.1,
-      "activeParamsB": null,
-      "contextLength": 262144,
-      "sizeBucket": "mid",
-      "firstSeen": "2026-10-06T16:22:34.000Z",
-      "isNew": false,
-      "bestMeteredApi": null,
-      "hasFlatSub": false,
-      "providers": [],
-      "hfTop": {
-        "id": "huihui-ai/Huihui-Kolibri-1-BF16-abliterated-GGUF",
-        "likes": 44,
-        "downloads": 17471,
-        "url": "https://huggingface.co/huihui-ai/Huihui-Kolibri-1-BF16-abliterated-GGUF"
-      },
-      "hfVariants": [
-        {
-          "id": "huihui-ai/Huihui-Kolibri-1-BF16-abliterated-GGUF",
-          "likes": 44,
-          "downloads": 17471,
-          "trendingScore": 0,
-          "createdAt": "2026-10-06T16:22:34.000Z",
-          "url": "https://huggingface.co/huihui-ai/Huihui-Kolibri-1-BF16-abliterated-GGUF"
-        }
-      ]
-    },
-    {
-      "rank": 29,
+      "rank": 49,
       "id": "nemochonk-nano-95b-a7b-abliterated",
       "name": "Nemochonk Nano 95B A7B Abliterated",
       "family": "Nemochonk",
@@ -1667,7 +2454,7 @@
       ]
     },
     {
-      "rank": 30,
+      "rank": 50,
       "id": "nemochonk-nano-95b-a7b-preview-chips-abliterated-strata",
       "name": "Nemochonk Nano 95B A7B Preview Chips Abliterated Strata",
       "family": "Nemochonk",
@@ -1699,7 +2486,7 @@
       ]
     },
     {
-      "rank": 31,
+      "rank": 51,
       "id": "nemochonk-nano-95b-a7b-preview-abliterated-halogen-loom",
       "name": "Nemochonk Nano 95B A7B Preview Abliterated Halogen Loom",
       "family": "Nemochonk",
@@ -1731,7 +2518,7 @@
       ]
     },
     {
-      "rank": 32,
+      "rank": 52,
       "id": "llama-3.3-70b",
       "name": "Llama 3.3 70B",
       "family": "Llama",
@@ -1834,7 +2621,7 @@
       ]
     },
     {
-      "rank": 33,
+      "rank": 53,
       "id": "deepseek-r1-distill-llama-70b-abliterated",
       "name": "Deepseek R1 Distill Llama 70B Abliterated",
       "family": "Deepseek",
@@ -1919,7 +2706,7 @@
       ]
     },
     {
-      "rank": 34,
+      "rank": 54,
       "id": "qwen2.5-72b-abliterated-2x-ties-v1.0",
       "name": "Qwen2.5 72B Abliterated 2X Ties V1.0",
       "family": "Qwen2.5",
@@ -1947,7 +2734,7 @@
       "hfVariants": []
     },
     {
-      "rank": 35,
+      "rank": 55,
       "id": "qwen2.5-vl-72b-heretic",
       "name": "Qwen2.5 Vl 72B Heretic",
       "family": "Qwen2.5",
@@ -1975,7 +2762,7 @@
       "hfVariants": []
     },
     {
-      "rank": 36,
+      "rank": 56,
       "id": "kimi-dev-72b-abliterated",
       "name": "Kimi Dev 72B Abliterated",
       "family": "Kimi",
@@ -2003,7 +2790,7 @@
       "hfVariants": []
     },
     {
-      "rank": 37,
+      "rank": 57,
       "id": "qwen2.5-72b-heretic",
       "name": "Qwen2.5 72B Heretic",
       "family": "Qwen2.5",
@@ -2031,7 +2818,7 @@
       "hfVariants": []
     },
     {
-      "rank": 38,
+      "rank": 58,
       "id": "qwen2.5-72b-abliterated",
       "name": "Qwen2.5 72B Abliterated",
       "family": "Qwen2.5",
@@ -2077,7 +2864,7 @@
       "hfVariants": []
     },
     {
-      "rank": 39,
+      "rank": 59,
       "id": "qwen2.5-72b-abliterated-v2",
       "name": "Qwen2.5 72B Abliterated V2",
       "family": "Qwen2.5",
@@ -2105,7 +2892,7 @@
       "hfVariants": []
     },
     {
-      "rank": 40,
+      "rank": 60,
       "id": "qwen2.5-vl-72b-abliterated-deep",
       "name": "Qwen2.5 Vl 72B Abliterated Deep",
       "family": "Qwen2.5",
@@ -2133,7 +2920,7 @@
       "hfVariants": []
     },
     {
-      "rank": 41,
+      "rank": 61,
       "id": "cruciblelab-l3.3-70b-loki-v2.0-heretic-uncensored",
       "name": "Cruciblelab L3.3 70B Loki V2.0 Heretic Uncensored",
       "family": "Cruciblelab",
@@ -2161,7 +2948,7 @@
       "hfVariants": []
     },
     {
-      "rank": 42,
+      "rank": 62,
       "id": "forgotten-safeword-70b-v5.0-heretic",
       "name": "Forgotten Safeword 70B V5.0 Heretic",
       "family": "Forgotten",
@@ -2189,7 +2976,7 @@
       "hfVariants": []
     },
     {
-      "rank": 43,
+      "rank": 63,
       "id": "golddiamondgold-abliterated-l33-70b",
       "name": "Golddiamondgold Abliterated L33 70B",
       "family": "Golddiamondgold",
@@ -2217,7 +3004,7 @@
       "hfVariants": []
     },
     {
-      "rank": 44,
+      "rank": 64,
       "id": "hermes-4-70b-heretic",
       "name": "Hermes 4 70B Heretic",
       "family": "Hermes",
@@ -2245,7 +3032,7 @@
       "hfVariants": []
     },
     {
-      "rank": 45,
+      "rank": 65,
       "id": "l3-70b-daybreak-abliterated-v0.4",
       "name": "L3 70B Daybreak Abliterated V0.4",
       "family": "L3",
@@ -2273,7 +3060,7 @@
       "hfVariants": []
     },
     {
-      "rank": 46,
+      "rank": 66,
       "id": "l3.3-70b-euryale-v2.3-heretic",
       "name": "L3.3 70B Euryale V2.3 Heretic",
       "family": "L3.3",
@@ -2301,7 +3088,7 @@
       "hfVariants": []
     },
     {
-      "rank": 47,
+      "rank": 67,
       "id": "l3.3-70b-pippamaid-2.0-heretic",
       "name": "L3.3 70B Pippamaid 2.0 Heretic",
       "family": "L3.3",
@@ -2329,7 +3116,7 @@
       "hfVariants": []
     },
     {
-      "rank": 48,
+      "rank": 68,
       "id": "l3.3-ms-nevoria-70b-heretic2",
       "name": "L3.3 Ms Nevoria 70B Heretic2",
       "family": "L3.3",
@@ -2357,7 +3144,7 @@
       "hfVariants": []
     },
     {
-      "rank": 49,
+      "rank": 69,
       "id": "l3.3-shakudo-70b-heretic",
       "name": "L3.3 Shakudo 70B Heretic",
       "family": "L3.3",
@@ -2385,7 +3172,7 @@
       "hfVariants": []
     },
     {
-      "rank": 50,
+      "rank": 70,
       "id": "l3.3-the-omega-directive-70b-unslop-v2.0-heretic",
       "name": "L3.3 The Omega Directive 70B Unslop V2.0 Heretic",
       "family": "L3.3",
@@ -2413,7 +3200,7 @@
       "hfVariants": []
     },
     {
-      "rank": 51,
+      "rank": 71,
       "id": "l3.3-the-omega-directive-70b-unslop-v2.1-heretic",
       "name": "L3.3 The Omega Directive 70B Unslop V2.1 Heretic",
       "family": "L3.3",
@@ -2441,7 +3228,7 @@
       "hfVariants": []
     },
     {
-      "rank": 52,
+      "rank": 72,
       "id": "llama-3-70b-abliterated",
       "name": "Llama 3 70B Abliterated",
       "family": "Llama",
@@ -2478,7 +3265,7 @@
       "hfVariants": []
     },
     {
-      "rank": 53,
+      "rank": 73,
       "id": "llama-3-70b-abliterated-v3",
       "name": "Llama 3 70B Abliterated V3",
       "family": "Llama",
@@ -2515,7 +3302,7 @@
       "hfVariants": []
     },
     {
-      "rank": 54,
+      "rank": 74,
       "id": "llama-3-lumimaid-70b-v0.1-alt-heretic",
       "name": "Llama 3 Lumimaid 70B V0.1 Alt Heretic",
       "family": "Llama",
@@ -2543,7 +3330,7 @@
       "hfVariants": []
     },
     {
-      "rank": 55,
+      "rank": 75,
       "id": "llama-3.1-70b-abliterated",
       "name": "Llama 3.1 70B Abliterated",
       "family": "Llama",
@@ -2580,7 +3367,7 @@
       "hfVariants": []
     },
     {
-      "rank": 56,
+      "rank": 76,
       "id": "lumimaid-v0.2-70b-heretic",
       "name": "Lumimaid V0.2 70B Heretic",
       "family": "Lumimaid",
@@ -2608,7 +3395,7 @@
       "hfVariants": []
     },
     {
-      "rank": 57,
+      "rank": 77,
       "id": "meta-llama-3-70b-abliterated-v3.5",
       "name": "Meta Llama 3 70B Abliterated V3.5",
       "family": "Meta",
@@ -2670,7 +3457,7 @@
       "hfVariants": []
     },
     {
-      "rank": 58,
+      "rank": 78,
       "id": "smaug-llama-3-70b-abliterated-v3",
       "name": "Smaug Llama 3 70B Abliterated V3",
       "family": "Smaug",
@@ -2698,7 +3485,7 @@
       "hfVariants": []
     },
     {
-      "rank": 59,
+      "rank": 79,
       "id": "strawberrylemonade-l3-70b-v1.2-heretic",
       "name": "Strawberrylemonade L3 70B V1.2 Heretic",
       "family": "Strawberrylemonade",
@@ -2726,7 +3513,7 @@
       "hfVariants": []
     },
     {
-      "rank": 60,
+      "rank": 80,
       "id": "strawberrylemonade-l3-70b-v1.2-heretic2",
       "name": "Strawberrylemonade L3 70B V1.2 Heretic2",
       "family": "Strawberrylemonade",
@@ -2754,7 +3541,7 @@
       "hfVariants": []
     },
     {
-      "rank": 61,
+      "rank": 81,
       "id": "stylizer-v2-llama-70b-heretic",
       "name": "Stylizer V2 Llama 70B Heretic",
       "family": "Stylizer",
@@ -2782,7 +3569,7 @@
       "hfVariants": []
     },
     {
-      "rank": 62,
+      "rank": 82,
       "id": "qwen4-35b-a3b",
       "name": "Qwen4 35B-A3B",
       "family": "Qwen",
@@ -2902,7 +3689,7 @@
         },
         {
           "id": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
-          "likes": 1786,
+          "likes": 1787,
           "downloads": 10471830,
           "trendingScore": 118.3,
           "createdAt": "2026-12-04T14:01:48.000Z",
@@ -2928,13 +3715,13 @@
           "id": "huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
           "likes": 829,
           "downloads": 3787838,
-          "trendingScore": 54.599999999999994,
+          "trendingScore": 53.9,
           "createdAt": "2026-12-09T08:05:01.000Z",
           "url": "https://huggingface.co/huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF"
         },
         {
           "id": "OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3-GGUF",
-          "likes": 679,
+          "likes": 681,
           "downloads": 3013910,
           "trendingScore": 71.39999999999999,
           "createdAt": "2026-12-04T08:28:16.000Z",
@@ -2959,7 +3746,7 @@
       ]
     },
     {
-      "rank": 63,
+      "rank": 83,
       "id": "qwen3.6-27b",
       "name": "Qwen3.6 27B",
       "family": "Qwen",
@@ -3094,7 +3881,7 @@
       ]
     },
     {
-      "rank": 64,
+      "rank": 84,
       "id": "qwen3.5-27b",
       "name": "Qwen3.5 27B",
       "family": "Qwen",
@@ -3197,39 +3984,7 @@
       ]
     },
     {
-      "rank": 65,
-      "id": "qwen3.6-40b-claude-4.6-opus-deckard-heretic-uncensored-thinking-neo-code-di-imat",
-      "name": "Qwen3.6 40B Claude 4.6 Opus Deckard Heretic Uncensored Thinking Neo Code Di Imat",
-      "family": "Qwen3.6",
-      "note": "40B weights; weights on Hugging Face",
-      "paramsB": 40,
-      "activeParamsB": null,
-      "contextLength": 262144,
-      "sizeBucket": "mid",
-      "firstSeen": "2026-05-01T00:29:29.000Z",
-      "isNew": false,
-      "bestMeteredApi": null,
-      "hasFlatSub": false,
-      "providers": [],
-      "hfTop": {
-        "id": "DavidAU/Qwen3.6-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking-NEO-CODE-Di-IMatrix-MAX-GGUF",
-        "likes": 874,
-        "downloads": 163054,
-        "url": "https://huggingface.co/DavidAU/Qwen3.6-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking-NEO-CODE-Di-IMatrix-MAX-GGUF"
-      },
-      "hfVariants": [
-        {
-          "id": "DavidAU/Qwen3.6-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking-NEO-CODE-Di-IMatrix-MAX-GGUF",
-          "likes": 874,
-          "downloads": 163054,
-          "trendingScore": 3.5,
-          "createdAt": "2026-05-01T00:29:29.000Z",
-          "url": "https://huggingface.co/DavidAU/Qwen3.6-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking-NEO-CODE-Di-IMatrix-MAX-GGUF"
-        }
-      ]
-    },
-    {
-      "rank": 66,
+      "rank": 85,
       "id": "flint-abliterated",
       "name": "Flint Abliterated",
       "family": "Flint",
@@ -3261,7 +4016,7 @@
       ]
     },
     {
-      "rank": 67,
+      "rank": 86,
       "id": "cyberstrike-offsec-35b-abliterated",
       "name": "Cyberstrike Offsec 35B Abliterated",
       "family": "Cyberstrike",
@@ -3329,7 +4084,7 @@
       ]
     },
     {
-      "rank": 68,
+      "rank": 87,
       "id": "gemma-4-31b",
       "name": "Gemma 4 31B",
       "family": "Gemma",
@@ -3483,7 +4238,7 @@
       ]
     },
     {
-      "rank": 69,
+      "rank": 88,
       "id": "ornith-1.0-35b-mtp-apex",
       "name": "Ornith 1.0 35B Mtp Apex",
       "family": "Ornith",
@@ -3515,7 +4270,7 @@
       ]
     },
     {
-      "rank": 70,
+      "rank": 89,
       "id": "glm-4.7-flash",
       "name": "GLM-4.7 Flash",
       "family": "GLM",
@@ -3529,9 +4284,9 @@
       "bestMeteredApi": {
         "provider": "Venice",
         "modelId": "olafangensan-glm-4.7-flash-heretic",
-        "inputPerM": 0.07,
-        "outputPerM": 0.4,
-        "blendedPerM": 0.1525,
+        "inputPerM": 0.035,
+        "outputPerM": 0.2,
+        "blendedPerM": 0.07625,
         "contextLength": 200000
       },
       "hasFlatSub": true,
@@ -3541,9 +4296,9 @@
           "modelId": "olafangensan-glm-4.7-flash-heretic",
           "pricingType": "metered",
           "contextLength": 200000,
-          "inputPerM": 0.07,
-          "outputPerM": 0.4,
-          "blendedPerM": 0.1525
+          "inputPerM": 0.035,
+          "outputPerM": 0.2,
+          "blendedPerM": 0.07625
         },
         {
           "provider": "Featherless",
@@ -3616,7 +4371,7 @@
       ]
     },
     {
-      "rank": 71,
+      "rank": 90,
       "id": "deepseek-r1-distill-qwen-32b",
       "name": "DeepSeek R1 Distill Qwen 32B",
       "family": "DeepSeek",
@@ -3682,7 +4437,7 @@
       ]
     },
     {
-      "rank": 72,
+      "rank": 91,
       "id": "muse-glimmer-1.5-30b",
       "name": "Muse Glimmer 1.5 30B",
       "family": "Muse",
@@ -3732,7 +4487,7 @@
         },
         {
           "id": "aimlapi/Muse-Glimmer-1.5-30B-Uncensored-Abliterated",
-          "likes": 160,
+          "likes": 163,
           "downloads": 143099,
           "trendingScore": 72.1,
           "createdAt": "2026-12-19T12:26:16.000Z",
@@ -3789,7 +4544,7 @@
       ]
     },
     {
-      "rank": 73,
+      "rank": 92,
       "id": "qwq-32b-abliterated",
       "name": "Qwq 32B Abliterated",
       "family": "Qwq",
@@ -3831,7 +4586,7 @@
       ]
     },
     {
-      "rank": 74,
+      "rank": 93,
       "id": "qwq-32b-preview-abliterated",
       "name": "Qwq 32B Preview Abliterated",
       "family": "Qwq",
@@ -3873,7 +4628,7 @@
       ]
     },
     {
-      "rank": 75,
+      "rank": 94,
       "id": "qwen3.6-35b-a3b",
       "name": "Qwen3.6 35B-A3B",
       "family": "Qwen",
@@ -4016,7 +4771,7 @@
       ]
     },
     {
-      "rank": 76,
+      "rank": 95,
       "id": "qwen3.8-27b",
       "name": "Qwen3.8 27B",
       "family": "Qwen",
@@ -4220,7 +4975,7 @@
       ]
     },
     {
-      "rank": 77,
+      "rank": 96,
       "id": "qwen3.5-35b-a3b",
       "name": "Qwen3.5 35B-A3B",
       "family": "Qwen",
@@ -4262,79 +5017,7 @@
       ]
     },
     {
-      "rank": 78,
-      "id": "qwen3-vl-32b-heretic-minimax-h3",
-      "name": "Qwen3 Vl 32B Heretic Minimax H3",
-      "family": "Qwen3",
-      "note": "32B weights; weights on Hugging Face",
-      "paramsB": 32,
-      "activeParamsB": null,
-      "contextLength": null,
-      "sizeBucket": "mid",
-      "firstSeen": "2026-08-04T00:36:50.000Z",
-      "isNew": false,
-      "bestMeteredApi": null,
-      "hasFlatSub": false,
-      "providers": [],
-      "hfTop": {
-        "id": "Momoking/Qwen3-VL-32B-Heretic-MiniMax-H3-NVFP4",
-        "likes": 450,
-        "downloads": 0,
-        "url": "https://huggingface.co/Momoking/Qwen3-VL-32B-Heretic-MiniMax-H3-NVFP4"
-      },
-      "hfVariants": [
-        {
-          "id": "Momoking/Qwen3-VL-32B-Heretic-MiniMax-H3-NVFP4",
-          "likes": 450,
-          "downloads": 0,
-          "trendingScore": 2.0999999999999996,
-          "createdAt": "2026-08-07T16:42:58.000Z",
-          "url": "https://huggingface.co/Momoking/Qwen3-VL-32B-Heretic-MiniMax-H3-NVFP4"
-        },
-        {
-          "id": "sakamakismile/Qwen3-VL-32B-Heretic-MiniMax-H3-NVFP4",
-          "likes": 245,
-          "downloads": 0,
-          "trendingScore": 0.7,
-          "createdAt": "2026-08-04T00:36:50.000Z",
-          "url": "https://huggingface.co/sakamakismile/Qwen3-VL-32B-Heretic-MiniMax-H3-NVFP4"
-        }
-      ]
-    },
-    {
-      "rank": 79,
-      "id": "qwen3.8-35b-a3b-distill-mtp-apex-i-miniplus-v2.1-abliterated",
-      "name": "Qwen3.8 35B A3B Distill Mtp Apex I Miniplus V2.1 Abliterated",
-      "family": "Qwen3.8",
-      "note": "MoE 35B total / 3B active; weights on Hugging Face",
-      "paramsB": 35,
-      "activeParamsB": 3,
-      "contextLength": 262144,
-      "sizeBucket": "mid",
-      "firstSeen": "2026-09-20T23:59:01.000Z",
-      "isNew": false,
-      "bestMeteredApi": null,
-      "hasFlatSub": false,
-      "providers": [],
-      "hfTop": {
-        "id": "IsValorum/Qwen3.8-35B-A3B-Distill-MTP-APEX-I-MiniPlus-V2.1-Abliterated-GGUF",
-        "likes": 93,
-        "downloads": 175520,
-        "url": "https://huggingface.co/IsValorum/Qwen3.8-35B-A3B-Distill-MTP-APEX-I-MiniPlus-V2.1-Abliterated-GGUF"
-      },
-      "hfVariants": [
-        {
-          "id": "IsValorum/Qwen3.8-35B-A3B-Distill-MTP-APEX-I-MiniPlus-V2.1-Abliterated-GGUF",
-          "likes": 93,
-          "downloads": 175520,
-          "trendingScore": 0,
-          "createdAt": "2026-09-20T23:59:01.000Z",
-          "url": "https://huggingface.co/IsValorum/Qwen3.8-35B-A3B-Distill-MTP-APEX-I-MiniPlus-V2.1-Abliterated-GGUF"
-        }
-      ]
-    },
-    {
-      "rank": 80,
+      "rank": 97,
       "id": "ornith-1.5-35b-a3b-heretic-mtp-apex",
       "name": "Ornith 1.5 35B A3B Heretic Mtp Apex",
       "family": "Ornith",
@@ -4366,7 +5049,7 @@
       ]
     },
     {
-      "rank": 81,
+      "rank": 98,
       "id": "ornith-1.5-35b-a3b-abliterated",
       "name": "Ornith 1.5 35B A3B Abliterated",
       "family": "Ornith",
@@ -4398,7 +5081,7 @@
       ]
     },
     {
-      "rank": 82,
+      "rank": 99,
       "id": "feyospace-s1-obliterated",
       "name": "Feyospace S1 Obliterated",
       "family": "Feyospace",
@@ -4440,7 +5123,7 @@
       ]
     },
     {
-      "rank": 83,
+      "rank": 100,
       "id": "gemma-3-27b",
       "name": "Gemma 3 27B",
       "family": "Gemma",
@@ -4501,7 +5184,7 @@
         },
         {
           "provider": "Featherless",
-          "modelId": "DavidAU/Gemma-3-27b-it-Gemini-Heretic-Uncensored-Deeper-Reasoning-Series2",
+          "modelId": "DavidAU/Gemma3-27B-it-vl-GLM-4.7-Uncensored-Heretic-Deep-Reasoning",
           "pricingType": "flat_sub",
           "contextLength": 32768,
           "inputPerM": null,
@@ -4535,7 +5218,7 @@
       ]
     },
     {
-      "rank": 84,
+      "rank": 101,
       "id": "inkling-2-mini",
       "name": "Inkling 2 Mini",
       "family": "Inkling",
@@ -4623,75 +5306,11 @@
       ]
     },
     {
-      "rank": 85,
-      "id": "underdog-saluki-27b-1.0-mtp-abliterated",
-      "name": "Underdog Saluki 27B 1.0 Mtp Abliterated",
-      "family": "Underdog",
-      "note": "27B weights; weights on Hugging Face",
-      "paramsB": 27,
-      "activeParamsB": null,
-      "contextLength": 262144,
-      "sizeBucket": "mid",
-      "firstSeen": "2026-10-09T14:50:08.000Z",
-      "isNew": false,
-      "bestMeteredApi": null,
-      "hasFlatSub": false,
-      "providers": [],
-      "hfTop": {
-        "id": "Kujirachan/Underdog-Saluki-27B-1.0-MTP-Abliterated-GGUF",
-        "likes": 70,
-        "downloads": 755032,
-        "url": "https://huggingface.co/Kujirachan/Underdog-Saluki-27B-1.0-MTP-Abliterated-GGUF"
-      },
-      "hfVariants": [
-        {
-          "id": "Kujirachan/Underdog-Saluki-27B-1.0-MTP-Abliterated-GGUF",
-          "likes": 70,
-          "downloads": 755032,
-          "trendingScore": 0,
-          "createdAt": "2026-10-09T14:50:08.000Z",
-          "url": "https://huggingface.co/Kujirachan/Underdog-Saluki-27B-1.0-MTP-Abliterated-GGUF"
-        }
-      ]
-    },
-    {
-      "rank": 86,
-      "id": "ternary-bonsai-2-27b-uncensored-heretic",
-      "name": "Ternary Bonsai 2 27B Uncensored Heretic",
-      "family": "Ternary",
-      "note": "27B weights; weights on Hugging Face",
-      "paramsB": 27,
-      "activeParamsB": null,
-      "contextLength": 262144,
-      "sizeBucket": "mid",
-      "firstSeen": "2026-09-18T19:58:23.000Z",
-      "isNew": false,
-      "bestMeteredApi": null,
-      "hasFlatSub": false,
-      "providers": [],
-      "hfTop": {
-        "id": "OS-Software/Ternary-Bonsai-2-27B-Uncensored-Heretic-GGUF",
-        "likes": 164,
-        "downloads": 23112,
-        "url": "https://huggingface.co/OS-Software/Ternary-Bonsai-2-27B-Uncensored-Heretic-GGUF"
-      },
-      "hfVariants": [
-        {
-          "id": "OS-Software/Ternary-Bonsai-2-27B-Uncensored-Heretic-GGUF",
-          "likes": 164,
-          "downloads": 23112,
-          "trendingScore": 0.7,
-          "createdAt": "2026-09-18T19:58:23.000Z",
-          "url": "https://huggingface.co/OS-Software/Ternary-Bonsai-2-27B-Uncensored-Heretic-GGUF"
-        }
-      ]
-    },
-    {
-      "rank": 87,
+      "rank": 102,
       "id": "gemma-4-26b-a4b",
       "name": "Gemma 4 26B-A4B",
       "family": "Gemma",
-      "note": "MoE 26B total / 4B active; hosted on NanoGPT, RedPill, Venice",
+      "note": "MoE 26B total / 4B active; hosted on NanoGPT, Venice, RedPill",
       "paramsB": 26,
       "activeParamsB": 4,
       "contextLength": 262144,
@@ -4716,6 +5335,15 @@
           "inputPerM": 0.1056,
           "outputPerM": 0.3344,
           "blendedPerM": 0.1628
+        },
+        {
+          "provider": "Venice",
+          "modelId": "e2ee-gemma-4-26b-a4b-uncensored-p",
+          "pricingType": "metered",
+          "contextLength": 64000,
+          "inputPerM": 0.095,
+          "outputPerM": 0.44,
+          "blendedPerM": 0.18125
         },
         {
           "provider": "NanoGPT",
@@ -4749,15 +5377,6 @@
           "modelId": "routerhub/gemma-4-26b-uncensored",
           "pricingType": "metered",
           "contextLength": 262144,
-          "inputPerM": 0.19,
-          "outputPerM": 0.88,
-          "blendedPerM": 0.3625
-        },
-        {
-          "provider": "Venice",
-          "modelId": "e2ee-gemma-4-26b-a4b-uncensored-p",
-          "pricingType": "metered",
-          "contextLength": 64000,
           "inputPerM": 0.19,
           "outputPerM": 0.88,
           "blendedPerM": 0.3625
@@ -4851,7 +5470,7 @@
       ]
     },
     {
-      "rank": 88,
+      "rank": 103,
       "id": "qwen3-coder-30b-a3b",
       "name": "Qwen3 Coder 30B-A3B",
       "family": "Qwen",
@@ -4884,7 +5503,7 @@
           "id": "huihui-ai/Huihui-Qwen3-Coder-30B-A3B-Instruct-abliterated",
           "likes": 112,
           "downloads": 5236,
-          "trendingScore": 1.4,
+          "trendingScore": 0,
           "createdAt": "2025-08-02T06:01:54.000Z",
           "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3-Coder-30B-A3B-Instruct-abliterated"
         },
@@ -4899,39 +5518,7 @@
       ]
     },
     {
-      "rank": 89,
-      "id": "qwen3-30b-a3b-2507-abliterated",
-      "name": "Qwen3 30B A3B 2507 Abliterated",
-      "family": "Qwen3",
-      "note": "MoE 30B total / 3B active; weights on Hugging Face",
-      "paramsB": 30,
-      "activeParamsB": 3,
-      "contextLength": 262144,
-      "sizeBucket": "mid",
-      "firstSeen": "2025-08-02T05:35:18.000Z",
-      "isNew": false,
-      "bestMeteredApi": null,
-      "hasFlatSub": false,
-      "providers": [],
-      "hfTop": {
-        "id": "mradermacher/Huihui-Qwen3-30B-A3B-Instruct-2507-abliterated-GGUF",
-        "likes": 42,
-        "downloads": 144551,
-        "url": "https://huggingface.co/mradermacher/Huihui-Qwen3-30B-A3B-Instruct-2507-abliterated-GGUF"
-      },
-      "hfVariants": [
-        {
-          "id": "mradermacher/Huihui-Qwen3-30B-A3B-Instruct-2507-abliterated-GGUF",
-          "likes": 42,
-          "downloads": 144551,
-          "trendingScore": 0,
-          "createdAt": "2025-08-02T05:35:18.000Z",
-          "url": "https://huggingface.co/mradermacher/Huihui-Qwen3-30B-A3B-Instruct-2507-abliterated-GGUF"
-        }
-      ]
-    },
-    {
-      "rank": 90,
+      "rank": 104,
       "id": "gpt-oss-20b",
       "name": "GPT-OSS 20B",
       "family": "GPT-OSS",
@@ -4987,71 +5574,7 @@
       ]
     },
     {
-      "rank": 91,
-      "id": "llama-3.2-8x4b-moe-v2-dark-champion-uncensored-abliterated-21b",
-      "name": "Llama 3.2 8X4B Moe V2 Dark Champion Uncensored Abliterated 21B",
-      "family": "Llama",
-      "note": "21B weights; weights on Hugging Face",
-      "paramsB": 21,
-      "activeParamsB": null,
-      "contextLength": 131072,
-      "sizeBucket": "mid",
-      "firstSeen": "2025-02-12T00:29:33.000Z",
-      "isNew": false,
-      "bestMeteredApi": null,
-      "hasFlatSub": false,
-      "providers": [],
-      "hfTop": {
-        "id": "DavidAU/Llama-3.2-8X4B-MOE-V2-Dark-Champion-Instruct-uncensored-abliterated-21B-GGUF",
-        "likes": 175,
-        "downloads": 10960,
-        "url": "https://huggingface.co/DavidAU/Llama-3.2-8X4B-MOE-V2-Dark-Champion-Instruct-uncensored-abliterated-21B-GGUF"
-      },
-      "hfVariants": [
-        {
-          "id": "DavidAU/Llama-3.2-8X4B-MOE-V2-Dark-Champion-Instruct-uncensored-abliterated-21B-GGUF",
-          "likes": 175,
-          "downloads": 10960,
-          "trendingScore": 0,
-          "createdAt": "2025-02-12T00:29:33.000Z",
-          "url": "https://huggingface.co/DavidAU/Llama-3.2-8X4B-MOE-V2-Dark-Champion-Instruct-uncensored-abliterated-21B-GGUF"
-        }
-      ]
-    },
-    {
-      "rank": 92,
-      "id": "llama-3.2-8x3b-moe-dark-champion-uncensored-abliterated-18.4b",
-      "name": "Llama 3.2 8X3B Moe Dark Champion Uncensored Abliterated 18.4B",
-      "family": "Llama",
-      "note": "18.4B weights; weights on Hugging Face",
-      "paramsB": 18.4,
-      "activeParamsB": null,
-      "contextLength": 131072,
-      "sizeBucket": "compact",
-      "firstSeen": "2024-12-10T13:12:37.000Z",
-      "isNew": false,
-      "bestMeteredApi": null,
-      "hasFlatSub": false,
-      "providers": [],
-      "hfTop": {
-        "id": "DavidAU/Llama-3.2-8X3B-MOE-Dark-Champion-Instruct-uncensored-abliterated-18.4B-GGUF",
-        "likes": 706,
-        "downloads": 55914,
-        "url": "https://huggingface.co/DavidAU/Llama-3.2-8X3B-MOE-Dark-Champion-Instruct-uncensored-abliterated-18.4B-GGUF"
-      },
-      "hfVariants": [
-        {
-          "id": "DavidAU/Llama-3.2-8X3B-MOE-Dark-Champion-Instruct-uncensored-abliterated-18.4B-GGUF",
-          "likes": 706,
-          "downloads": 55914,
-          "trendingScore": 1.4,
-          "createdAt": "2024-12-10T13:12:37.000Z",
-          "url": "https://huggingface.co/DavidAU/Llama-3.2-8X3B-MOE-Dark-Champion-Instruct-uncensored-abliterated-18.4B-GGUF"
-        }
-      ]
-    },
-    {
-      "rank": 93,
+      "rank": 105,
       "id": "deepseek-r1-distill-qwen-14b",
       "name": "DeepSeek R1 Distill Qwen 14B",
       "family": "DeepSeek",
@@ -5129,76 +5652,7 @@
       ]
     },
     {
-      "rank": 94,
-      "id": "qwen3-14b-abliterated",
-      "name": "Qwen3 14B Abliterated",
-      "family": "Qwen3",
-      "note": "14B weights; hosted on Featherless",
-      "paramsB": 14,
-      "activeParamsB": null,
-      "contextLength": 40960,
-      "sizeBucket": "compact",
-      "firstSeen": "2025-07-05T03:45:02.000Z",
-      "isNew": false,
-      "bestMeteredApi": null,
-      "hasFlatSub": true,
-      "providers": [
-        {
-          "provider": "Featherless",
-          "modelId": "mlabonne/Qwen3-14B-abliterated",
-          "pricingType": "flat_sub",
-          "contextLength": 32768,
-          "inputPerM": null,
-          "outputPerM": null,
-          "blendedPerM": null
-        },
-        {
-          "provider": "Featherless",
-          "modelId": "RootMonsteR/Qwen3-14B-Abliterated",
-          "pricingType": "flat_sub",
-          "contextLength": 32768,
-          "inputPerM": null,
-          "outputPerM": null,
-          "blendedPerM": null
-        },
-        {
-          "provider": "Featherless",
-          "modelId": "huihui-ai/Qwen3-14B-abliterated",
-          "pricingType": "flat_sub",
-          "contextLength": 32768,
-          "inputPerM": null,
-          "outputPerM": null,
-          "blendedPerM": null
-        },
-        {
-          "provider": "Featherless",
-          "modelId": "DuoNeural/Qwen3-14B-Abliterated",
-          "pricingType": "flat_sub",
-          "contextLength": 32768,
-          "inputPerM": null,
-          "outputPerM": null,
-          "blendedPerM": null
-        }
-      ],
-      "hfTop": {
-        "id": "richardyoung/Qwen3-14B-abliterated-GGUF",
-        "likes": 112,
-        "downloads": 1043,
-        "url": "https://huggingface.co/richardyoung/Qwen3-14B-abliterated-GGUF"
-      },
-      "hfVariants": [
-        {
-          "id": "richardyoung/Qwen3-14B-abliterated-GGUF",
-          "likes": 112,
-          "downloads": 1043,
-          "trendingScore": 4.199999999999999,
-          "createdAt": "2025-12-01T23:20:46.000Z",
-          "url": "https://huggingface.co/richardyoung/Qwen3-14B-abliterated-GGUF"
-        }
-      ]
-    },
-    {
-      "rank": 95,
+      "rank": 106,
       "id": "gemma-4-12b",
       "name": "Gemma 4 12B",
       "family": "Gemma",
@@ -5341,7 +5795,7 @@
       ]
     },
     {
-      "rank": 96,
+      "rank": 107,
       "id": "mistral-nemo-12b",
       "name": "Mistral Nemo 12B",
       "family": "Mistral",
@@ -5414,7 +5868,7 @@
       "hfVariants": []
     },
     {
-      "rank": 97,
+      "rank": 108,
       "id": "qwen3.5-9b",
       "name": "Qwen3.5 9B",
       "family": "Qwen",
@@ -5516,9 +5970,9 @@
         },
         {
           "id": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
-          "likes": 1996,
+          "likes": 1997,
           "downloads": 1969091,
-          "trendingScore": 10,
+          "trendingScore": 10.5,
           "createdAt": "2026-07-19T04:33:55.000Z",
           "url": "https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF"
         },
@@ -5573,108 +6027,7 @@
       ]
     },
     {
-      "rank": 98,
-      "id": "ornith-1.5-9b-obliterated",
-      "name": "Ornith 1.5 9B Obliterated",
-      "family": "Ornith",
-      "note": "9.7B weights; hosted on Featherless",
-      "paramsB": 9.65,
-      "activeParamsB": null,
-      "contextLength": 262144,
-      "sizeBucket": "compact",
-      "firstSeen": "2026-08-27T00:52:50.000Z",
-      "isNew": false,
-      "bestMeteredApi": null,
-      "hasFlatSub": true,
-      "providers": [
-        {
-          "provider": "Featherless",
-          "modelId": "OBLITERATUS/Ornith-1.5-9B-OBLITERATED",
-          "pricingType": "flat_sub",
-          "contextLength": 32768,
-          "inputPerM": null,
-          "outputPerM": null,
-          "blendedPerM": null
-        }
-      ],
-      "hfTop": {
-        "id": "OBLITERATUS/Ornith-1.5-9B-OBLITERATED",
-        "likes": 99,
-        "downloads": 447941,
-        "url": "https://huggingface.co/OBLITERATUS/Ornith-1.5-9B-OBLITERATED"
-      },
-      "hfVariants": [
-        {
-          "id": "OBLITERATUS/Ornith-1.5-9B-OBLITERATED",
-          "likes": 99,
-          "downloads": 447941,
-          "trendingScore": 2.8,
-          "createdAt": "2026-08-27T00:52:50.000Z",
-          "url": "https://huggingface.co/OBLITERATUS/Ornith-1.5-9B-OBLITERATED"
-        }
-      ]
-    },
-    {
-      "rank": 99,
-      "id": "qwythos-9b-claude-mythos-5-1m-abliterated",
-      "name": "Qwythos 9B Claude Mythos 5 1M Abliterated",
-      "family": "Qwythos",
-      "note": "9.7B weights; hosted on Featherless",
-      "paramsB": 9.65,
-      "activeParamsB": null,
-      "contextLength": 1048576,
-      "sizeBucket": "compact",
-      "firstSeen": "2026-06-25T17:36:44.000Z",
-      "isNew": false,
-      "bestMeteredApi": null,
-      "hasFlatSub": true,
-      "providers": [
-        {
-          "provider": "Featherless",
-          "modelId": "huihui-ai/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated",
-          "pricingType": "flat_sub",
-          "contextLength": 32768,
-          "inputPerM": null,
-          "outputPerM": null,
-          "blendedPerM": null
-        },
-        {
-          "provider": "Featherless",
-          "modelId": "PandaBryukh7/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated",
-          "pricingType": "flat_sub",
-          "contextLength": 32768,
-          "inputPerM": null,
-          "outputPerM": null,
-          "blendedPerM": null
-        }
-      ],
-      "hfTop": {
-        "id": "huihui-ai/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated-GGUF",
-        "likes": 304,
-        "downloads": 78819,
-        "url": "https://huggingface.co/huihui-ai/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated-GGUF"
-      },
-      "hfVariants": [
-        {
-          "id": "huihui-ai/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated-GGUF",
-          "likes": 304,
-          "downloads": 78819,
-          "trendingScore": 7,
-          "createdAt": "2026-06-25T17:36:44.000Z",
-          "url": "https://huggingface.co/huihui-ai/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated-GGUF"
-        },
-        {
-          "id": "huihui-ai/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated",
-          "likes": 40,
-          "downloads": 659,
-          "trendingScore": 0,
-          "createdAt": "2026-06-26T02:06:22.000Z",
-          "url": "https://huggingface.co/huihui-ai/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated"
-        }
-      ]
-    },
-    {
-      "rank": 100,
+      "rank": 109,
       "id": "ornith-1.5-9b-abliterated",
       "name": "Ornith 1.5 9B Abliterated",
       "family": "Ornith",
@@ -5716,7 +6069,7 @@
       ]
     },
     {
-      "rank": 101,
+      "rank": 110,
       "id": "gemma-4-e4b",
       "name": "Gemma 4 E4B",
       "family": "Gemma",
@@ -5841,39 +6194,7 @@
       ]
     },
     {
-      "rank": 102,
-      "id": "cyber-ornith-1.5-9b-obliterated-i1",
-      "name": "Cyber Ornith 1.5 9B Obliterated I1",
-      "family": "Cyber",
-      "note": "9B weights; weights on Hugging Face",
-      "paramsB": 9,
-      "activeParamsB": null,
-      "contextLength": 262144,
-      "sizeBucket": "compact",
-      "firstSeen": "2026-09-25T17:15:21.000Z",
-      "isNew": false,
-      "bestMeteredApi": null,
-      "hasFlatSub": false,
-      "providers": [],
-      "hfTop": {
-        "id": "mradermacher/Cyber-Ornith-1.5-9B-OBLITERATED-i1-GGUF",
-        "likes": 99,
-        "downloads": 1156992,
-        "url": "https://huggingface.co/mradermacher/Cyber-Ornith-1.5-9B-OBLITERATED-i1-GGUF"
-      },
-      "hfVariants": [
-        {
-          "id": "mradermacher/Cyber-Ornith-1.5-9B-OBLITERATED-i1-GGUF",
-          "likes": 99,
-          "downloads": 1156992,
-          "trendingScore": 2,
-          "createdAt": "2026-09-25T17:15:21.000Z",
-          "url": "https://huggingface.co/mradermacher/Cyber-Ornith-1.5-9B-OBLITERATED-i1-GGUF"
-        }
-      ]
-    },
-    {
-      "rank": 103,
+      "rank": 111,
       "id": "josiefied-qwen3-8b-abliterated-v1",
       "name": "Josiefied Qwen3 8B Abliterated V1",
       "family": "Josiefied",
@@ -5915,49 +6236,7 @@
       ]
     },
     {
-      "rank": 104,
-      "id": "qwen3-8b-abliterated-v2",
-      "name": "Qwen3 8B Abliterated V2",
-      "family": "Qwen3",
-      "note": "8.2B weights; hosted on Featherless",
-      "paramsB": 8.19,
-      "activeParamsB": null,
-      "contextLength": 32768,
-      "sizeBucket": "compact",
-      "firstSeen": "2025-06-18T15:24:27.000Z",
-      "isNew": false,
-      "bestMeteredApi": null,
-      "hasFlatSub": true,
-      "providers": [
-        {
-          "provider": "Featherless",
-          "modelId": "huihui-ai/Huihui-Qwen3-8B-abliterated-v2",
-          "pricingType": "flat_sub",
-          "contextLength": 32768,
-          "inputPerM": null,
-          "outputPerM": null,
-          "blendedPerM": null
-        }
-      ],
-      "hfTop": {
-        "id": "huihui-ai/Huihui-Qwen3-8B-abliterated-v2",
-        "likes": 103,
-        "downloads": 19420,
-        "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3-8B-abliterated-v2"
-      },
-      "hfVariants": [
-        {
-          "id": "huihui-ai/Huihui-Qwen3-8B-abliterated-v2",
-          "likes": 103,
-          "downloads": 19420,
-          "trendingScore": 1.4,
-          "createdAt": "2025-06-18T15:24:27.000Z",
-          "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3-8B-abliterated-v2"
-        }
-      ]
-    },
-    {
-      "rank": 105,
+      "rank": 112,
       "id": "qwen3-8b-abliterated",
       "name": "Qwen3 8B Abliterated",
       "family": "Qwen3",
@@ -6017,7 +6296,7 @@
       ]
     },
     {
-      "rank": 106,
+      "rank": 113,
       "id": "llama-3.1-8b",
       "name": "Llama 3.1 8B",
       "family": "Llama",
@@ -6128,129 +6407,7 @@
       ]
     },
     {
-      "rank": 107,
-      "id": "neuraldaredevil-8b-abliterated",
-      "name": "Neuraldaredevil 8B Abliterated",
-      "family": "Neuraldaredevil",
-      "note": "8B weights; hosted on NanoGPT, Featherless",
-      "paramsB": 8.03,
-      "activeParamsB": null,
-      "contextLength": 8192,
-      "sizeBucket": "compact",
-      "firstSeen": "2024-01-01T00:00:00.000Z",
-      "isNew": false,
-      "bestMeteredApi": {
-        "provider": "NanoGPT",
-        "modelId": "mlabonne/NeuralDaredevil-8B-abliterated",
-        "inputPerM": 0.44,
-        "outputPerM": 0.44,
-        "blendedPerM": 0.44,
-        "contextLength": 8192
-      },
-      "hasFlatSub": true,
-      "providers": [
-        {
-          "provider": "NanoGPT",
-          "modelId": "mlabonne/NeuralDaredevil-8B-abliterated",
-          "pricingType": "metered",
-          "contextLength": 8192,
-          "inputPerM": 0.44,
-          "outputPerM": 0.44,
-          "blendedPerM": 0.44
-        },
-        {
-          "provider": "Featherless",
-          "modelId": "mlabonne/NeuralDaredevil-8B-abliterated",
-          "pricingType": "flat_sub",
-          "contextLength": 8192,
-          "inputPerM": null,
-          "outputPerM": null,
-          "blendedPerM": null
-        }
-      ],
-      "hfTop": {
-        "id": "mlabonne/NeuralDaredevil-8B-abliterated",
-        "likes": 303,
-        "downloads": 13990,
-        "url": "https://huggingface.co/mlabonne/NeuralDaredevil-8B-abliterated"
-      },
-      "hfVariants": [
-        {
-          "id": "mlabonne/NeuralDaredevil-8B-abliterated",
-          "likes": 303,
-          "downloads": 13990,
-          "trendingScore": 0,
-          "createdAt": "2024-05-27T19:33:23.000Z",
-          "url": "https://huggingface.co/mlabonne/NeuralDaredevil-8B-abliterated"
-        }
-      ]
-    },
-    {
-      "rank": 108,
-      "id": "qwen3-vl-8b-abliterated",
-      "name": "Qwen3 Vl 8B Abliterated",
-      "family": "Qwen3",
-      "note": "8.8B weights; weights on Hugging Face",
-      "paramsB": 8.77,
-      "activeParamsB": null,
-      "contextLength": null,
-      "sizeBucket": "compact",
-      "firstSeen": "2025-10-16T08:39:12.000Z",
-      "isNew": false,
-      "bestMeteredApi": null,
-      "hasFlatSub": false,
-      "providers": [],
-      "hfTop": {
-        "id": "huihui-ai/Huihui-Qwen3-VL-8B-Instruct-abliterated",
-        "likes": 248,
-        "downloads": 15661,
-        "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3-VL-8B-Instruct-abliterated"
-      },
-      "hfVariants": [
-        {
-          "id": "huihui-ai/Huihui-Qwen3-VL-8B-Instruct-abliterated",
-          "likes": 248,
-          "downloads": 15661,
-          "trendingScore": 2.8,
-          "createdAt": "2025-10-16T08:39:12.000Z",
-          "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3-VL-8B-Instruct-abliterated"
-        }
-      ]
-    },
-    {
-      "rank": 109,
-      "id": "qwen2.5-vl-7b-abliterated",
-      "name": "Qwen2.5 Vl 7B Abliterated",
-      "family": "Qwen2.5",
-      "note": "8.3B weights; weights on Hugging Face",
-      "paramsB": 8.29,
-      "activeParamsB": null,
-      "contextLength": null,
-      "sizeBucket": "compact",
-      "firstSeen": "2025-02-17T06:27:33.000Z",
-      "isNew": false,
-      "bestMeteredApi": null,
-      "hasFlatSub": false,
-      "providers": [],
-      "hfTop": {
-        "id": "huihui-ai/Qwen2.5-VL-7B-Instruct-abliterated",
-        "likes": 74,
-        "downloads": 233414,
-        "url": "https://huggingface.co/huihui-ai/Qwen2.5-VL-7B-Instruct-abliterated"
-      },
-      "hfVariants": [
-        {
-          "id": "huihui-ai/Qwen2.5-VL-7B-Instruct-abliterated",
-          "likes": 74,
-          "downloads": 233414,
-          "trendingScore": 0,
-          "createdAt": "2025-02-17T06:27:33.000Z",
-          "url": "https://huggingface.co/huihui-ai/Qwen2.5-VL-7B-Instruct-abliterated"
-        }
-      ]
-    },
-    {
-      "rank": 110,
+      "rank": 114,
       "id": "qwen2.5-7b-abliterated-v2",
       "name": "Qwen2.5 7B Abliterated V2",
       "family": "Qwen2.5",
@@ -6292,7 +6449,7 @@
       ]
     },
     {
-      "rank": 111,
+      "rank": 115,
       "id": "ling-3.0-tiny-abliterated-apex",
       "name": "Ling 3.0 Tiny Abliterated Apex",
       "family": "Ling",
@@ -6324,90 +6481,7 @@
       ]
     },
     {
-      "rank": 112,
-      "id": "qwen2.5-coder-7b-abliterated",
-      "name": "Qwen2.5 Coder 7B Abliterated",
-      "family": "Qwen2.5",
-      "note": "7B weights; hosted on Featherless",
-      "paramsB": 7,
-      "activeParamsB": null,
-      "contextLength": 32768,
-      "sizeBucket": "compact",
-      "firstSeen": "2024-11-13T21:50:13.000Z",
-      "isNew": false,
-      "bestMeteredApi": null,
-      "hasFlatSub": true,
-      "providers": [
-        {
-          "provider": "Featherless",
-          "modelId": "sci4ai/Qwen2.5-Coder-7B-Abliterated",
-          "pricingType": "flat_sub",
-          "contextLength": 32768,
-          "inputPerM": null,
-          "outputPerM": null,
-          "blendedPerM": null
-        },
-        {
-          "provider": "Featherless",
-          "modelId": "criscar22/Qwen2.5-Coder-7B-Instruct-abliterated",
-          "pricingType": "flat_sub",
-          "contextLength": 32768,
-          "inputPerM": null,
-          "outputPerM": null,
-          "blendedPerM": null
-        }
-      ],
-      "hfTop": {
-        "id": "bartowski/Qwen2.5-Coder-7B-Instruct-abliterated-GGUF",
-        "likes": 150,
-        "downloads": 101281,
-        "url": "https://huggingface.co/bartowski/Qwen2.5-Coder-7B-Instruct-abliterated-GGUF"
-      },
-      "hfVariants": [
-        {
-          "id": "bartowski/Qwen2.5-Coder-7B-Instruct-abliterated-GGUF",
-          "likes": 150,
-          "downloads": 101281,
-          "trendingScore": 3.5,
-          "createdAt": "2024-11-13T21:50:13.000Z",
-          "url": "https://huggingface.co/bartowski/Qwen2.5-Coder-7B-Instruct-abliterated-GGUF"
-        }
-      ]
-    },
-    {
-      "rank": 113,
-      "id": "l3.2-rogue-creative-uncensored-abliterated-7b",
-      "name": "L3.2 Rogue Creative Uncensored Abliterated 7B",
-      "family": "L3.2",
-      "note": "7B weights; weights on Hugging Face",
-      "paramsB": 7,
-      "activeParamsB": null,
-      "contextLength": 131072,
-      "sizeBucket": "compact",
-      "firstSeen": "2024-10-28T10:09:51.000Z",
-      "isNew": false,
-      "bestMeteredApi": null,
-      "hasFlatSub": false,
-      "providers": [],
-      "hfTop": {
-        "id": "DavidAU/L3.2-Rogue-Creative-Instruct-Uncensored-Abliterated-7B-GGUF",
-        "likes": 181,
-        "downloads": 9045,
-        "url": "https://huggingface.co/DavidAU/L3.2-Rogue-Creative-Instruct-Uncensored-Abliterated-7B-GGUF"
-      },
-      "hfVariants": [
-        {
-          "id": "DavidAU/L3.2-Rogue-Creative-Instruct-Uncensored-Abliterated-7B-GGUF",
-          "likes": 181,
-          "downloads": 9045,
-          "trendingScore": 0,
-          "createdAt": "2024-10-28T10:09:51.000Z",
-          "url": "https://huggingface.co/DavidAU/L3.2-Rogue-Creative-Instruct-Uncensored-Abliterated-7B-GGUF"
-        }
-      ]
-    },
-    {
-      "rank": 114,
+      "rank": 116,
       "id": "qwen3.5-4b",
       "name": "Qwen3.5 4B",
       "family": "Qwen",
@@ -6500,49 +6574,7 @@
       ]
     },
     {
-      "rank": 115,
-      "id": "qwen3-vl-4b-abliterated",
-      "name": "Qwen3 Vl 4B Abliterated",
-      "family": "Qwen3",
-      "note": "4.4B weights; hosted on Featherless",
-      "paramsB": 4.44,
-      "activeParamsB": null,
-      "contextLength": 32768,
-      "sizeBucket": "compact",
-      "firstSeen": "2025-10-16T08:29:08.000Z",
-      "isNew": false,
-      "bestMeteredApi": null,
-      "hasFlatSub": true,
-      "providers": [
-        {
-          "provider": "Featherless",
-          "modelId": "huihui-ai/Huihui-Qwen3-VL-4B-Instruct-abliterated",
-          "pricingType": "flat_sub",
-          "contextLength": 32768,
-          "inputPerM": null,
-          "outputPerM": null,
-          "blendedPerM": null
-        }
-      ],
-      "hfTop": {
-        "id": "huihui-ai/Huihui-Qwen3-VL-4B-Instruct-abliterated",
-        "likes": 133,
-        "downloads": 6661,
-        "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3-VL-4B-Instruct-abliterated"
-      },
-      "hfVariants": [
-        {
-          "id": "huihui-ai/Huihui-Qwen3-VL-4B-Instruct-abliterated",
-          "likes": 133,
-          "downloads": 6661,
-          "trendingScore": 1.4,
-          "createdAt": "2025-10-16T08:29:08.000Z",
-          "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3-VL-4B-Instruct-abliterated"
-        }
-      ]
-    },
-    {
-      "rank": 116,
+      "rank": 117,
       "id": "qwen3-4b-obliterated",
       "name": "Qwen3 4B Obliterated",
       "family": "Qwen3",
@@ -6580,38 +6612,6 @@
           "trendingScore": 0.7,
           "createdAt": "2026-03-20T16:49:26.000Z",
           "url": "https://huggingface.co/OBLITERATUS/Qwen3-4B-OBLITERATED"
-        }
-      ]
-    },
-    {
-      "rank": 117,
-      "id": "spark-x2.6-4b-abliterated-fit",
-      "name": "Spark X2.6 4B Abliterated Fit",
-      "family": "Spark",
-      "note": "4B weights; weights on Hugging Face",
-      "paramsB": 4,
-      "activeParamsB": null,
-      "contextLength": 1048576,
-      "sizeBucket": "compact",
-      "firstSeen": "2026-10-22T03:44:54.000Z",
-      "isNew": false,
-      "bestMeteredApi": null,
-      "hasFlatSub": false,
-      "providers": [],
-      "hfTop": {
-        "id": "SC117/Spark-X2.6-4B-abliterated-FIT-GGUF",
-        "likes": 51,
-        "downloads": 32624,
-        "url": "https://huggingface.co/SC117/Spark-X2.6-4B-abliterated-FIT-GGUF"
-      },
-      "hfVariants": [
-        {
-          "id": "SC117/Spark-X2.6-4B-abliterated-FIT-GGUF",
-          "likes": 51,
-          "downloads": 32624,
-          "trendingScore": 1.4,
-          "createdAt": "2026-10-22T03:44:54.000Z",
-          "url": "https://huggingface.co/SC117/Spark-X2.6-4B-abliterated-FIT-GGUF"
         }
       ]
     },
@@ -6762,7 +6762,7 @@
       "id": "arlen-1",
       "name": "Arlen 1",
       "family": "Abliteration",
-      "note": "hosted on NanoGPT, Venice",
+      "note": "hosted on Venice, NanoGPT",
       "paramsB": null,
       "activeParamsB": null,
       "contextLength": 1048576,
@@ -6770,15 +6770,24 @@
       "firstSeen": "2026-12-23T00:00:00.000Z",
       "isNew": true,
       "bestMeteredApi": {
-        "provider": "NanoGPT",
-        "modelId": "abliteration-ai/arlen-1",
-        "inputPerM": 3,
-        "outputPerM": 10,
-        "blendedPerM": 4.75,
-        "contextLength": 1048576
+        "provider": "Venice",
+        "modelId": "arlen-1",
+        "inputPerM": 1.875,
+        "outputPerM": 6.25,
+        "blendedPerM": 2.96875,
+        "contextLength": 1000000
       },
       "hasFlatSub": false,
       "providers": [
+        {
+          "provider": "Venice",
+          "modelId": "arlen-1",
+          "pricingType": "metered",
+          "contextLength": 1000000,
+          "inputPerM": 1.875,
+          "outputPerM": 6.25,
+          "blendedPerM": 2.96875
+        },
         {
           "provider": "NanoGPT",
           "modelId": "abliteration-ai/arlen-1",
@@ -6787,15 +6796,6 @@
           "inputPerM": 3,
           "outputPerM": 10,
           "blendedPerM": 4.75
-        },
-        {
-          "provider": "Venice",
-          "modelId": "arlen-1",
-          "pricingType": "metered",
-          "contextLength": 1000000,
-          "inputPerM": 3.75,
-          "outputPerM": 12.5,
-          "blendedPerM": 5.9375
         }
       ],
       "hfTop": null,
@@ -6806,7 +6806,7 @@
       "id": "abliterated-large-flash-v2",
       "name": "Abliterated Large Flash v2",
       "family": "Abliteration",
-      "note": "hosted on NanoGPT, Venice",
+      "note": "hosted on Venice, NanoGPT",
       "paramsB": null,
       "activeParamsB": null,
       "contextLength": 1048576,
@@ -6814,15 +6814,24 @@
       "firstSeen": "2026-12-16T00:00:00.000Z",
       "isNew": false,
       "bestMeteredApi": {
-        "provider": "NanoGPT",
-        "modelId": "abliteration-ai/abliterated-model-large-flash-v2",
-        "inputPerM": 1,
-        "outputPerM": 2,
-        "blendedPerM": 1.25,
-        "contextLength": 1048576
+        "provider": "Venice",
+        "modelId": "abliteration-abliterated-model-large-flash-v2",
+        "inputPerM": 0.625,
+        "outputPerM": 1.25,
+        "blendedPerM": 0.78125,
+        "contextLength": 1000000
       },
       "hasFlatSub": false,
       "providers": [
+        {
+          "provider": "Venice",
+          "modelId": "abliteration-abliterated-model-large-flash-v2",
+          "pricingType": "metered",
+          "contextLength": 1000000,
+          "inputPerM": 0.625,
+          "outputPerM": 1.25,
+          "blendedPerM": 0.78125
+        },
         {
           "provider": "NanoGPT",
           "modelId": "abliteration-ai/abliterated-model-large-flash-v2",
@@ -6831,15 +6840,6 @@
           "inputPerM": 1,
           "outputPerM": 2,
           "blendedPerM": 1.25
-        },
-        {
-          "provider": "Venice",
-          "modelId": "abliteration-abliterated-model-large-flash-v2",
-          "pricingType": "metered",
-          "contextLength": 1000000,
-          "inputPerM": 1.25,
-          "outputPerM": 2.5,
-          "blendedPerM": 1.5625
         }
       ],
       "hfTop": null,
@@ -6955,7 +6955,7 @@
       "id": "abliterated-large-flash",
       "name": "Abliterated Large Flash",
       "family": "Abliteration",
-      "note": "hosted on NanoGPT, Venice",
+      "note": "hosted on Venice, NanoGPT",
       "paramsB": null,
       "activeParamsB": null,
       "contextLength": 1048576,
@@ -6963,15 +6963,24 @@
       "firstSeen": "2026-10-23T00:00:00.000Z",
       "isNew": false,
       "bestMeteredApi": {
-        "provider": "NanoGPT",
-        "modelId": "abliteration-ai/abliterated-model-large-flash",
-        "inputPerM": 1,
-        "outputPerM": 2,
-        "blendedPerM": 1.25,
-        "contextLength": 1048576
+        "provider": "Venice",
+        "modelId": "abliteration-abliterated-model-large-flash",
+        "inputPerM": 0.625,
+        "outputPerM": 1.25,
+        "blendedPerM": 0.78125,
+        "contextLength": 1000000
       },
       "hasFlatSub": false,
       "providers": [
+        {
+          "provider": "Venice",
+          "modelId": "abliteration-abliterated-model-large-flash",
+          "pricingType": "metered",
+          "contextLength": 1000000,
+          "inputPerM": 0.625,
+          "outputPerM": 1.25,
+          "blendedPerM": 0.78125
+        },
         {
           "provider": "NanoGPT",
           "modelId": "abliteration-ai/abliterated-model-large-flash",
@@ -6980,15 +6989,6 @@
           "inputPerM": 1,
           "outputPerM": 2,
           "blendedPerM": 1.25
-        },
-        {
-          "provider": "Venice",
-          "modelId": "abliteration-abliterated-model-large-flash",
-          "pricingType": "metered",
-          "contextLength": 1000000,
-          "inputPerM": 1.25,
-          "outputPerM": 2.5,
-          "blendedPerM": 1.5625
         }
       ],
       "hfTop": null,
@@ -7104,7 +7104,7 @@
       "id": "abliterated-large-v2",
       "name": "Abliterated Large V2",
       "family": "Abliteration",
-      "note": "hosted on NanoGPT, Venice",
+      "note": "hosted on Venice, NanoGPT",
       "paramsB": null,
       "activeParamsB": null,
       "contextLength": 1000000,
@@ -7112,27 +7112,27 @@
       "firstSeen": "2026-08-31T00:00:00.000Z",
       "isNew": false,
       "bestMeteredApi": {
-        "provider": "NanoGPT",
-        "modelId": "abliteration-ai/abliterated-model-large-v2",
-        "inputPerM": 3,
-        "outputPerM": 5,
-        "blendedPerM": 3.5,
+        "provider": "Venice",
+        "modelId": "abliteration-abliterated-model-large-v2",
+        "inputPerM": 1.5,
+        "outputPerM": 2.5,
+        "blendedPerM": 1.75,
         "contextLength": 1000000
       },
       "hasFlatSub": false,
       "providers": [
         {
-          "provider": "NanoGPT",
-          "modelId": "abliteration-ai/abliterated-model-large-v2",
-          "pricingType": "metered",
-          "contextLength": 1000000,
-          "inputPerM": 3,
-          "outputPerM": 5,
-          "blendedPerM": 3.5
-        },
-        {
           "provider": "Venice",
           "modelId": "abliteration-abliterated-model-large-v2",
+          "pricingType": "metered",
+          "contextLength": 1000000,
+          "inputPerM": 1.5,
+          "outputPerM": 2.5,
+          "blendedPerM": 1.75
+        },
+        {
+          "provider": "NanoGPT",
+          "modelId": "abliteration-ai/abliterated-model-large-v2",
           "pricingType": "metered",
           "contextLength": 1000000,
           "inputPerM": 3,
@@ -7263,9 +7263,9 @@
       "bestMeteredApi": {
         "provider": "Venice",
         "modelId": "qwen-3-6-plus",
-        "inputPerM": 0.625,
-        "outputPerM": 3.75,
-        "blendedPerM": 1.40625,
+        "inputPerM": 0.3125,
+        "outputPerM": 1.875,
+        "blendedPerM": 0.703125,
         "contextLength": 1000000
       },
       "hasFlatSub": false,
@@ -7275,9 +7275,9 @@
           "modelId": "qwen-3-6-plus",
           "pricingType": "metered",
           "contextLength": 1000000,
-          "inputPerM": 0.625,
-          "outputPerM": 3.75,
-          "blendedPerM": 1.40625
+          "inputPerM": 0.3125,
+          "outputPerM": 1.875,
+          "blendedPerM": 0.703125
         }
       ],
       "hfTop": null,
@@ -7298,9 +7298,9 @@
       "bestMeteredApi": {
         "provider": "Venice",
         "modelId": "venice-uncensored-role-play",
-        "inputPerM": 0.5,
-        "outputPerM": 2,
-        "blendedPerM": 0.875,
+        "inputPerM": 0.25,
+        "outputPerM": 1,
+        "blendedPerM": 0.4375,
         "contextLength": 128000
       },
       "hasFlatSub": false,
@@ -7310,9 +7310,9 @@
           "modelId": "venice-uncensored-role-play",
           "pricingType": "metered",
           "contextLength": 128000,
-          "inputPerM": 0.5,
-          "outputPerM": 2,
-          "blendedPerM": 0.875
+          "inputPerM": 0.25,
+          "outputPerM": 1,
+          "blendedPerM": 0.4375
         }
       ],
       "hfTop": null,
@@ -7368,9 +7368,9 @@
       "bestMeteredApi": {
         "provider": "Venice",
         "modelId": "venice-uncensored-1-2",
-        "inputPerM": 0.2,
-        "outputPerM": 0.9,
-        "blendedPerM": 0.375,
+        "inputPerM": 0.1,
+        "outputPerM": 0.45,
+        "blendedPerM": 0.1875,
         "contextLength": 128000
       },
       "hasFlatSub": false,
@@ -7380,9 +7380,9 @@
           "modelId": "venice-uncensored-1-2",
           "pricingType": "metered",
           "contextLength": 128000,
-          "inputPerM": 0.2,
-          "outputPerM": 0.9,
-          "blendedPerM": 0.375
+          "inputPerM": 0.1,
+          "outputPerM": 0.45,
+          "blendedPerM": 0.1875
         }
       ],
       "hfTop": null,
