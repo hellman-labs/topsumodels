@@ -80,6 +80,10 @@ const FAMILY_RULES = [
   { re: /gemma[-_.\s]?4[-_.\s]?e4b/i, id: "gemma-4-e4b", name: "Gemma 4 E4B", family: "Gemma" },
   { re: /gemma[-_.\s]?3[-_.\s]?27b/i, id: "gemma-3-27b", name: "Gemma 3 27B", family: "Gemma" },
   { re: /muse[-_.\s]?glimmer[-_.\s]?1\.5[-_.\s]?30b/i, id: "muse-glimmer-1.5-30b", name: "Muse Glimmer 1.5 30B", family: "Muse" },
+  { re: /muse[-_.\s]?glimmer[-_.\s]?1\.5/i, id: "muse-glimmer-1.5-30b", name: "Muse Glimmer 1.5 30B", family: "Muse" },
+  { re: /ling[-_.\s]?3\.2[-_.\s]?flash/i, id: "ling-3.2-flash", name: "Ling 3.2 Flash", family: "Ling" },
+  { re: /ernie[-_.\s]?5\.5[-_.\s]?flash/i, id: "ernie-5.5-flash", name: "ERNIE 5.5 Flash", family: "ERNIE" },
+  { re: /mimo[-_.\s]?v2\.6[-_.\s]?flash/i, id: "mimo-v2.6-flash", name: "MiMo V2.6 Flash", family: "MiMo" },
   { re: /inkling[-_.\s]?2[-_.\s]?mini/i, id: "inkling-2-mini", name: "Inkling 2 Mini", family: "Inkling" },
   { re: /gpt[-_.\s]?oss[-_.\s]?20b/i, id: "gpt-oss-20b", name: "GPT-OSS 20B", family: "GPT-OSS" },
   { re: /llama[-_.\s]?3\.1[-_.\s]?8b/i, id: "llama-3.1-8b", name: "Llama 3.1 8B", family: "Llama" },
@@ -121,7 +125,7 @@ function log(...args) {
   console.error("[update]", ...args);
 }
 
-async function fetchJson(url, { timeoutMs = 20000, headers = {}, method = "GET", body } = {}) {
+async function fetchResponse(url, { timeoutMs = 20000, headers = {}, method = "GET", body, accept = "application/json" } = {}) {
   const ac = new AbortController();
   const timer = setTimeout(() => ac.abort(), timeoutMs);
   try {
@@ -129,7 +133,7 @@ async function fetchJson(url, { timeoutMs = 20000, headers = {}, method = "GET",
       method,
       signal: ac.signal,
       headers: {
-        Accept: "application/json",
+        Accept: accept,
         "User-Agent": UA,
         ...headers,
       },
@@ -139,10 +143,20 @@ async function fetchJson(url, { timeoutMs = 20000, headers = {}, method = "GET",
       const snippet = (await res.text()).slice(0, 180);
       throw new Error(`HTTP ${res.status} ${url} ${snippet}`);
     }
-    return await res.json();
+    return res;
   } finally {
     clearTimeout(timer);
   }
+}
+
+async function fetchJson(url, opts = {}) {
+  const res = await fetchResponse(url, opts);
+  return await res.json();
+}
+
+async function fetchText(url, opts = {}) {
+  const res = await fetchResponse(url, { accept: "text/csv,text/plain,*/*", ...opts });
+  return await res.text();
 }
 
 async function isolate(name, fn) {
@@ -658,6 +672,7 @@ function emptyGroup(canon) {
     contextLength: null,
     firstSeenCandidates: [],
     hfVariants: [],
+    hfBaseIds: [],
     providers: [],
     likes: 0,
     downloads: 0,
@@ -680,6 +695,9 @@ function addHf(groups, hf, bases) {
   const basesIds = baseModelIds(hf);
   const canon = canonicalFromTexts([hf.id, ...basesIds]);
   const group = upsertGroup(groups, canon);
+  for (const id of basesIds) {
+    if (id && !group.hfBaseIds.includes(id)) group.hfBaseIds.push(id);
+  }
   const { paramsB, activeParamsB } = resolveParams(hf, bases);
   preferParams(group, paramsB, activeParamsB);
   const ctx = asNumber(hf.gguf?.context_length);
@@ -776,6 +794,7 @@ function bestMetered(providers) {
     outputPerM: best.outputPerM,
     blendedPerM: best.blendedPerM,
     contextLength: best.contextLength,
+    url: best.url || null,
   };
 }
 
@@ -805,27 +824,415 @@ function formatParams(n) {
   return `${Number(n.toFixed(1))}B`;
 }
 
-function recencyScore(iso, now) {
-  const t = Date.parse(iso || "");
-  if (!Number.isFinite(t)) return 0;
-  const days = Math.max(0, (now - t) / 86400000);
-  return Math.max(0, 1 - days / 180);
+const METHODOLOGY = {
+  summary:
+    "Abliterated models are ranked by the published aggregate benchmark of their canonical base model. Artificial Analysis Intelligence Index is primary; Epoch Capabilities Index is used only when no AA score exists. The two scales are never mixed.",
+  tiers: [
+    {
+      id: "aa",
+      name: "Artificial Analysis Intelligence Index",
+      source: "OpenRouter public models API",
+      url: "https://openrouter.ai/api/v1/models",
+      leaderboard: "https://artificialanalysis.ai/leaderboards/models",
+      field: "benchmarks.artificial_analysis.intelligence_index",
+      rule: "Models with an AA Intelligence Index always rank in Tier 1, sorted descending by AA score, then ECI if present, then hosted availability and cheaper 3:1 blended $/M.",
+    },
+    {
+      id: "eci",
+      name: "Epoch Capabilities Index",
+      source: "Epoch AI public CSV (CC-BY)",
+      url: "https://epoch.ai/data/eci_scores.csv",
+      leaderboard: "https://epoch.ai/benchmarks/eci",
+      field: "eci",
+      rule: "Models without an AA score but with an ECI score rank in Tier 2, sorted descending by ECI.",
+    },
+    {
+      id: "unbenchmarked",
+      name: "Unbenchmarked",
+      rule: "Models with neither score rank in Tier 3, sorted by hosted availability then Hugging Face downloads and likes. They are listed separately and never mixed into the benchmarked leaderboard.",
+    },
+  ],
+  matching:
+    "Each catalog entry is matched to a canonical base model using its public name, OpenRouter id/name, and Epoch model names. The primary family stem must match (mistral is not nemochonk). Generic words such as nano, mini, flash, pro, preview, plus, turbo, lite, small, medium, large, coder, instruct, and chat are never enough. Parameter count, Hugging Face likes, and LLM guesses are not used to override verified scores.",
+};
+
+function parseCsv(text) {
+  const rows = [];
+  let row = [];
+  let field = "";
+  let inQuotes = false;
+  const src = String(text || "").replace(/^\uFEFF/, "");
+  for (let i = 0; i < src.length; i += 1) {
+    const ch = src[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (src[i + 1] === '"') {
+          field += '"';
+          i += 1;
+        } else {
+          inQuotes = false;
+        }
+      } else {
+        field += ch;
+      }
+      continue;
+    }
+    if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ",") {
+      row.push(field);
+      field = "";
+    } else if (ch === "\n") {
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = "";
+    } else if (ch !== "\r") {
+      field += ch;
+    }
+  }
+  if (field.length || row.length) {
+    row.push(field);
+    rows.push(row);
+  }
+  if (!rows.length) return [];
+  const headers = rows[0].map((h) => h.trim());
+  return rows.slice(1).filter((r) => r.some((cell) => String(cell || "").trim())).map((r) => {
+    const obj = {};
+    headers.forEach((header, idx) => {
+      obj[header] = r[idx] == null ? "" : r[idx];
+    });
+    return obj;
+  });
 }
 
-function capabilityScore(model, now) {
-  const params = model.paramsB || 0;
-  const active = model.activeParamsB || params;
-  const hosted = model.providers.length ? 1 : 0;
-  const likes = Math.log10(1 + (model.hfTop?.likes || 0));
-  const downloads = Math.log10(1 + (model.hfTop?.downloads || 0));
-  return (
-    Math.log10(1 + params) * 1000 +
-    Math.log10(1 + active) * 80 +
-    hosted * 40 +
-    recencyScore(model.lastModified || model.firstSeen, now) * 25 +
-    likes * 12 +
-    downloads * 4
-  );
+function stripOrgPrefix(name) {
+  return String(name || "").replace(/^[^:]{1,40}:\s*/, "");
+}
+
+function benchKey(text) {
+  let key = stripOrgPrefix(text)
+    .toLowerCase()
+    .replace(/hugging[_-]?face/g, "")
+    .replace(/\b(abliterated|obliterated|obliteratus|heretic|uncensored|unrestricted|unrestrict|derestricted|huihui)\b/g, "")
+    .replace(/[^a-z0-9]+/g, "");
+  key = key.replace(/(instruct|preview|qat|int4|it)$/g, "");
+  return key;
+}
+
+function keysLooselyEqual(a, b) {
+  if (!a || !b) return false;
+  if (a === b) return true;
+  const [shorter, longer] = a.length <= b.length ? [a, b] : [b, a];
+  if (!longer.startsWith(shorter)) return false;
+  const rest = longer.slice(shorter.length);
+  return /^(?:\d+(?:\.\d+)?[bmt]|a\d+b|\d+ba\d+b|\d+b-a\d+b)$/.test(rest);
+}
+
+const GENERIC_FAMILY_WORDS = new Set([
+  "nano",
+  "mini",
+  "flash",
+  "pro",
+  "preview",
+  "plus",
+  "turbo",
+  "lite",
+  "small",
+  "medium",
+  "large",
+  "coder",
+  "instruct",
+  "chat",
+  "abliterated",
+  "obliterated",
+  "obliteratus",
+  "heretic",
+  "uncensored",
+  "unrestricted",
+  "unrestrict",
+  "derestricted",
+  "huihui",
+  "base",
+  "apex",
+  "thinking",
+  "distill",
+]);
+
+const FAMILY_PATTERNS = [
+  ["nemochonk", /nemo[-_.\s]?chonk/i],
+  ["nemotron", /nemotron/i],
+  ["mistral", /\bmistral\b|mixtral|mistralai/i],
+  ["deepseek", /deepseek/i],
+  ["kimi", /\bkimi\b|moonshot/i],
+  ["glm", /\bglm\b|chatglm/i],
+  ["qwen", /qwen/i],
+  ["gemma", /gemma/i],
+  ["llama", /\bllama\b/i],
+  ["ergo", /\bergo\b/i],
+  ["muse", /\bmuse\b/i],
+  ["ernie", /ernie/i],
+  ["inkling", /inkling/i],
+  ["ling", /\bling\b/i],
+  ["gptoss", /gpt[-_.\s]?oss/i],
+  ["qwq", /\bqwq\b/i],
+  ["minimax", /minimax/i],
+  ["mimo", /\bmimo\b/i],
+];
+
+function familyStems(...texts) {
+  const blob = texts.filter(Boolean).join(" ");
+  const stems = new Set();
+  for (const [stem, re] of FAMILY_PATTERNS) {
+    if (re.test(blob)) stems.add(stem);
+  }
+  const tokens = blob.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  for (const tok of tokens) {
+    if (GENERIC_FAMILY_WORDS.has(tok) || /^\d/.test(tok)) continue;
+    const brand = tok.replace(/\d.*$/, "");
+    if (!brand || brand.length < 3 || GENERIC_FAMILY_WORDS.has(brand)) continue;
+    if ([...stems].some((stem) => brand.includes(stem) || stem.includes(brand))) continue;
+    stems.add(brand);
+  }
+  return stems;
+}
+
+function familiesCompatible(leftTexts, rightTexts) {
+  const left = familyStems(...leftTexts);
+  const right = familyStems(...rightTexts);
+  if (!left.size || !right.size) return false;
+  for (const stem of left) {
+    if (right.has(stem)) return true;
+  }
+  return false;
+}
+
+function hfRepoName(hfId) {
+  const id = String(hfId || "");
+  return id.includes("/") ? id.split("/").pop() : id;
+}
+
+async function fetchOpenRouterBenchmarks() {
+  const json = await fetchJson("https://openrouter.ai/api/v1/models", { timeoutMs: 30000 });
+  const rows = Array.isArray(json?.data) ? json.data : [];
+  const models = [];
+  for (const row of rows) {
+    const id = String(row?.id || "");
+    if (!id || id.includes(":")) continue;
+    const aaScore = asNumber(row?.benchmarks?.artificial_analysis?.intelligence_index);
+    if (aaScore == null) continue;
+    const name = stripOrgPrefix(row.name || id);
+    const hfId = row.hugging_face_id || null;
+    const canon = canonicalFromTexts([id, name, row.name]);
+    const keys = [benchKey(name), benchKey(id.split("/").pop())];
+    if (hfId && familiesCompatible([name, id], [hfRepoName(hfId)])) keys.push(benchKey(hfRepoName(hfId)));
+    models.push({
+      id,
+      name,
+      hfId,
+      aaScore,
+      canonId: canon.id,
+      keys: [...new Set(keys.filter(Boolean))],
+    });
+  }
+  return models;
+}
+
+async function fetchEciScores() {
+  const text = await fetchText("https://epoch.ai/data/eci_scores.csv", { timeoutMs: 25000 });
+  const rows = parseCsv(text);
+  const models = [];
+  for (const row of rows) {
+    const eciScore = asNumber(row.eci);
+    const name = row["Display name"] || row.Model;
+    if (eciScore == null || !name) continue;
+    const canon = canonicalFromTexts([row.Model, name]);
+    models.push({
+      name,
+      eciScore,
+      canonId: canon.id,
+      quantized: /qat|int4|int8|fp8/i.test(`${row.Model} ${name}`),
+      keys: [...new Set([benchKey(row.Model), benchKey(name)].filter(Boolean))],
+    });
+  }
+  return models;
+}
+
+async function fetchChutesIndex() {
+  const byName = new Map();
+  let page = 0;
+  let total = Infinity;
+  while (page * 500 < total && page < 8) {
+    const json = await fetchJson(`https://api.chutes.ai/chutes/?limit=500&page=${page}`, { timeoutMs: 25000 });
+    const items = Array.isArray(json?.items) ? json.items : [];
+    total = asNumber(json?.total) ?? items.length;
+    for (const item of items) {
+      if (item?.name && item?.chute_id) {
+        byName.set(item.name, item.chute_id);
+        byName.set(String(item.name).toLowerCase(), item.chute_id);
+      }
+    }
+    if (!items.length) break;
+    page += 1;
+  }
+  if (!byName.size) throw new Error("Chutes index empty");
+  return byName;
+}
+
+function providerPageUrl(provider, modelId, chuteMap) {
+  const id = String(modelId || "");
+  if (!id) return null;
+  if (provider === "NanoGPT") return `https://nano-gpt.com/models/text/${id}`;
+  if (provider === "Venice") return `https://venice.ai/models/${id.replace(/\./g, "-")}`;
+  if (provider === "Chutes") {
+    const chuteId = chuteMap?.get(id) || chuteMap?.get(id.toLowerCase());
+    return chuteId ? `https://chutes.ai/models/${chuteId}/` : "https://chutes.ai/models/";
+  }
+  if (provider === "RedPill") return `https://redpill.ai/models/${id}`;
+  if (provider === "Featherless") return `https://featherless.ai/models/${id}`;
+  return null;
+}
+
+function attachProviderUrls(providers, chuteMap) {
+  for (const provider of providers) {
+    provider.url = providerPageUrl(provider.provider, provider.modelId, chuteMap);
+  }
+}
+
+function catalogMatchKeys(model) {
+  const keys = new Set();
+  const texts = [
+    model.name,
+    model.id,
+    OFFICIAL_BASES[model.id],
+    ...(model.hfBaseIds || []),
+    ...(model.hfVariants || []).map((v) => v.id),
+  ];
+  for (const text of texts) {
+    if (!text) continue;
+    const key = benchKey(String(text).split("/").pop());
+    if (key) keys.add(key);
+    const full = benchKey(text);
+    if (full) keys.add(full);
+  }
+  return keys;
+}
+
+function catalogHfIds(model) {
+  const ids = new Set();
+  if (OFFICIAL_BASES[model.id]) ids.add(OFFICIAL_BASES[model.id].toLowerCase());
+  for (const id of model.hfBaseIds || []) ids.add(String(id).toLowerCase());
+  for (const variant of model.hfVariants || []) {
+    if (variant?.id) ids.add(String(variant.id).toLowerCase());
+  }
+  return ids;
+}
+
+function catalogFamilyTexts(model) {
+  return [model.name, model.id, model.family];
+}
+
+function findAaMatch(model, aaModels) {
+  const hfIds = catalogHfIds(model);
+  const keys = catalogMatchKeys(model);
+  let best = null;
+  for (const row of aaModels) {
+    if (!familiesCompatible(catalogFamilyTexts(model), [row.name, row.id])) continue;
+    let score = 0;
+    if (
+      row.hfId &&
+      familiesCompatible([row.name, row.id], [hfRepoName(row.hfId)]) &&
+      hfIds.has(String(row.hfId).toLowerCase())
+    ) score = 100;
+    else if (row.canonId && row.canonId === model.id) score = 90;
+    else if (row.keys.some((key) => keys.has(key))) score = 80;
+    else if (row.keys.some((key) => [...keys].some((candidate) => keysLooselyEqual(key, candidate)))) score = 70;
+    if (!score) continue;
+    if (!best || score > best.score || (score === best.score && row.aaScore > best.row.aaScore)) {
+      best = { score, row };
+    }
+  }
+  return best?.row || null;
+}
+
+function findEciMatch(model, eciModels) {
+  const keys = catalogMatchKeys(model);
+  let best = null;
+  for (const row of eciModels) {
+    if (!familiesCompatible(catalogFamilyTexts(model), [row.name])) continue;
+    let score = 0;
+    if (row.canonId && row.canonId === model.id) score = 90;
+    else if (row.keys.some((key) => keys.has(key))) score = 80;
+    else if (row.keys.some((key) => [...keys].some((candidate) => keysLooselyEqual(key, candidate)))) score = 70;
+    if (!score) continue;
+    if (row.quantized) score -= 15;
+    if (/thinking|preview/i.test(row.name || "")) score -= 5;
+    if (
+      !best ||
+      score > best.score ||
+      (score === best.score && row.eciScore > best.row.eciScore)
+    ) {
+      best = { score, row };
+    }
+  }
+  return best?.row || null;
+}
+
+function attachBenchmarks(models, aaModels, eciModels) {
+  for (const model of models) {
+    const aa = findAaMatch(model, aaModels);
+    const eci = findEciMatch(model, eciModels);
+    const aaScore = aa?.aaScore ?? null;
+    const eciScore = eci?.eciScore ?? null;
+    const tier = aaScore != null ? "aa" : eciScore != null ? "eci" : "unbenchmarked";
+    model.benchmark = {
+      tier,
+      aaScore,
+      eciScore,
+      matchedBaseModel: aa?.name || eci?.name || null,
+    };
+  }
+}
+
+function hostedRank(model) {
+  return model.providers?.length ? 1 : 0;
+}
+
+function blendedPrice(model) {
+  return model.bestMeteredApi?.blendedPerM ?? Number.POSITIVE_INFINITY;
+}
+
+function compareRanked(a, b) {
+  const tierOrder = { aa: 0, eci: 1, unbenchmarked: 2 };
+  const ta = tierOrder[a.benchmark?.tier] ?? 2;
+  const tb = tierOrder[b.benchmark?.tier] ?? 2;
+  if (ta !== tb) return ta - tb;
+  if (a.benchmark?.tier === "aa") {
+    if ((b.benchmark.aaScore || 0) !== (a.benchmark.aaScore || 0)) {
+      return (b.benchmark.aaScore || 0) - (a.benchmark.aaScore || 0);
+    }
+    const ae = a.benchmark.eciScore;
+    const be = b.benchmark.eciScore;
+    if (ae != null || be != null) {
+      if ((be ?? -1) !== (ae ?? -1)) return (be ?? -1) - (ae ?? -1);
+    }
+  } else if (a.benchmark?.tier === "eci") {
+    if ((b.benchmark.eciScore || 0) !== (a.benchmark.eciScore || 0)) {
+      return (b.benchmark.eciScore || 0) - (a.benchmark.eciScore || 0);
+    }
+  }
+  if (hostedRank(b) !== hostedRank(a)) return hostedRank(b) - hostedRank(a);
+  if (a.benchmark?.tier !== "unbenchmarked") {
+    if (blendedPrice(a) !== blendedPrice(b)) return blendedPrice(a) - blendedPrice(b);
+  } else {
+    const ad = a.hfTop?.downloads || a._downloads || 0;
+    const bd = b.hfTop?.downloads || b._downloads || 0;
+    if (bd !== ad) return bd - ad;
+    const al = a.hfTop?.likes || a._likes || 0;
+    const bl = b.hfTop?.likes || b._likes || 0;
+    if (bl !== al) return bl - al;
+  }
+  return a.name.localeCompare(b.name);
 }
 
 async function loadPrevious() {
@@ -845,82 +1252,6 @@ function previousFirstSeen(prev) {
   return map;
 }
 
-async function curateWithOpenRouter(models) {
-  const key = process.env.OPENROUTER_API_KEY;
-  if (!key) return { curatedBy: "deterministic", models };
-
-  const payload = {
-    model: "deepseek/deepseek-v4.1-flash-1214",
-    temperature: 0.1,
-    messages: [
-      {
-        role: "system",
-        content:
-          "You rank existing abliterated LLM records. Return JSON only: {\"models\":[{\"id\":\"...\",\"rank\":1,\"note\":\"...\"}]}. Use only given ids. Notes must be <=90 chars, technical, no hype. Do not invent models, prices, or providers.",
-      },
-      {
-        role: "user",
-        content: JSON.stringify(
-          models.map((m) => ({
-            id: m.id,
-            name: m.name,
-            family: m.family,
-            paramsB: m.paramsB,
-            activeParamsB: m.activeParamsB,
-            contextLength: m.contextLength,
-            hosted: m.providers.map((p) => p.provider),
-            likes: m.hfTop?.likes || 0,
-            downloads: m.hfTop?.downloads || 0,
-          })),
-        ),
-      },
-    ],
-  };
-
-  const result = await isolate("openrouter", () =>
-    fetchJson("https://openrouter.ai/api/v1/chat/completions", {
-      timeoutMs: 60000,
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${key}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(payload),
-    }),
-  );
-  if (!result.ok) {
-    log("OpenRouter curation failed; using deterministic ranking");
-    return { curatedBy: "deterministic", models };
-  }
-
-  try {
-    const text = result.data?.choices?.[0]?.message?.content || "";
-    const jsonText = text.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
-    const parsed = JSON.parse(jsonText);
-    const rows = Array.isArray(parsed?.models) ? parsed.models : Array.isArray(parsed) ? parsed : [];
-    const byId = new Map(models.map((m) => [m.id, m]));
-    const used = new Set();
-    const ranked = [];
-    for (const row of rows) {
-      const current = byId.get(row?.id);
-      if (!current || used.has(current.id)) continue;
-      used.add(current.id);
-      const note = typeof row.note === "string" ? row.note.trim().slice(0, 90) : current.note;
-      ranked.push({ ...current, note: note || current.note });
-    }
-    for (const model of models) {
-      if (!used.has(model.id)) ranked.push(model);
-    }
-    ranked.forEach((m, i) => {
-      m.rank = i + 1;
-    });
-    return { curatedBy: "openrouter:deepseek/deepseek-v4.1-flash-1214", models: ranked };
-  } catch (err) {
-    log(`OpenRouter parse failed: ${err.message}`);
-    return { curatedBy: "deterministic", models };
-  }
-}
-
 function sourceSummary(result, count) {
   return {
     ok: result.ok,
@@ -935,13 +1266,16 @@ async function main() {
   const prev = await loadPrevious();
   const prevSeen = previousFirstSeen(prev);
 
-  const [hf, nano, venice, chutes, redpill, featherless] = await Promise.all([
+  const [hf, nano, venice, chutes, redpill, featherless, openrouter, eci, chuteIndex] = await Promise.all([
     isolate("huggingface", fetchHuggingFace),
     isolate("nanogpt", fetchNanoGpt),
     isolate("venice", fetchVenice),
     isolate("chutes", fetchChutes),
     isolate("redpill", fetchRedpill),
     isolate("featherless", fetchFeatherless),
+    isolate("openrouter-aa", fetchOpenRouterBenchmarks),
+    isolate("epoch-eci", fetchEciScores),
+    isolate("chutes-index", fetchChutesIndex),
   ]);
 
   let hfModels = (hf.ok ? hf.data.models : []).filter(hfRelevant);
@@ -958,11 +1292,16 @@ async function main() {
   for (const offer of redpill.ok ? redpill.data : []) addProvider(groups, offer, bases);
   for (const offer of featherless.ok ? featherless.data : []) addProvider(groups, offer, bases);
 
+  const chuteMap = chuteIndex.ok ? chuteIndex.data : new Map();
   for (const group of groups.values()) {
     if (!group.paramsB && OFFICIAL_BASES[group.id]) {
       const official = bases.get(OFFICIAL_BASES[group.id]);
       preferParams(group, roundParams(paramsFromSafetensors(official?.safetensors)), group.activeParamsB);
     }
+    if (OFFICIAL_BASES[group.id] && !group.hfBaseIds.includes(OFFICIAL_BASES[group.id])) {
+      group.hfBaseIds.push(OFFICIAL_BASES[group.id]);
+    }
+    attachProviderUrls(group.providers, chuteMap);
   }
 
   let models = [...groups.values()]
@@ -999,29 +1338,32 @@ async function main() {
         providers,
         hfTop,
         hfVariants: g.hfVariants.slice(0, 8),
+        hfBaseIds: g.hfBaseIds,
         _likes: g.likes,
         _downloads: g.downloads,
       };
     })
     .filter(keepCatalogModel);
 
-  const scoredNow = Date.now();
-  models.sort((a, b) => capabilityScore(b, scoredNow) - capabilityScore(a, scoredNow) || a.name.localeCompare(b.name));
-  models.forEach((m, i) => {
-    m.rank = i + 1;
-    m.note = autoNote(m);
-  });
-
-  const curated = await curateWithOpenRouter(models);
-  models = curated.models.map((m) => {
-    const { lastModified, _likes, _downloads, ...rest } = m;
-    return rest;
+  attachBenchmarks(models, openrouter.ok ? openrouter.data : [], eci.ok ? eci.data : []);
+  models.sort(compareRanked);
+  let benchRank = 0;
+  models = models.map((m) => {
+    const benchmarked = m.benchmark?.tier === "aa" || m.benchmark?.tier === "eci";
+    if (benchmarked) benchRank += 1;
+    const { lastModified, _likes, _downloads, hfBaseIds, ...rest } = m;
+    return {
+      ...rest,
+      rank: benchmarked ? benchRank : null,
+      note: autoNote(m),
+    };
   });
 
   const out = {
     updatedAt: new Date().toISOString(),
     newCount: models.filter((m) => m.isNew).length,
-    curatedBy: curated.curatedBy,
+    ranking: "aa-then-eci",
+    methodology: METHODOLOGY,
     sources: {
       huggingface: sourceSummary(hf, hfModels.length),
       nanogpt: sourceSummary(nano, nano.ok ? nano.data.length : 0),
@@ -1029,6 +1371,9 @@ async function main() {
       chutes: sourceSummary(chutes, chutes.ok ? chutes.data.length : 0),
       redpill: sourceSummary(redpill, redpill.ok ? redpill.data.length : 0),
       featherless: sourceSummary(featherless, featherless.ok ? featherless.data.length : 0),
+      openrouterAa: sourceSummary(openrouter, openrouter.ok ? openrouter.data.length : 0),
+      epochEci: sourceSummary(eci, eci.ok ? eci.data.length : 0),
+      chutesIndex: sourceSummary(chuteIndex, chuteIndex.ok ? chuteIndex.data.size : 0),
     },
     models,
   };
@@ -1042,8 +1387,18 @@ async function main() {
   const providerCount = new Set(models.flatMap((m) => m.providers.map((p) => p.provider))).size;
   const hosted = models.filter((m) => m.providers.length).length;
   log(
-    `wrote ${models.length} models, ${hosted} hosted, ${providerCount} providers, new=${out.newCount}, curatedBy=${out.curatedBy}`,
+    `wrote ${models.length} models, ${hosted} hosted, ${providerCount} providers, new=${out.newCount}, ranking=${out.ranking}`,
   );
+  const top = models.filter((m) => m.rank != null).slice(0, 12);
+  for (const model of top) {
+    const score =
+      model.benchmark?.tier === "aa"
+        ? `AA ${model.benchmark.aaScore}`
+        : model.benchmark?.tier === "eci"
+          ? `ECI ${model.benchmark.eciScore}`
+          : "unbenchmarked";
+    log(`rank ${model.rank} ${model.name} ${score} matched=${model.benchmark?.matchedBaseModel || "—"}`);
+  }
   for (const [name, src] of Object.entries(out.sources)) {
     log(`source ${name}: ok=${src.ok} count=${src.count} ms=${src.ms}${src.error ? ` error=${src.error}` : ""}`);
   }

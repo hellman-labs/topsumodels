@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>topsumodels</title>
-  <meta name="description" content="Most powerful currently available abliterated models, updated daily.">
+  <meta name="description" content="Most powerful currently available abliterated models, ranked by published aggregate benchmarks, updated daily.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -19,6 +19,16 @@
       <a class="api-link" href="/api/models.json">/api/models.json</a>
     </div>
   </header>
+
+  <section class="rank-strip" aria-label="How it is ranked">
+    <p>
+      Ranked by base-model aggregate benchmarks:
+      <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis Intelligence Index</a>
+      via OpenRouter first, then
+      <a href="https://epoch.ai/benchmarks/eci" target="_blank" rel="noopener noreferrer">Epoch Capabilities Index</a>
+      for models without an AA score, then unbenchmarked models.
+    </p>
+  </section>
 
   <section class="toolbar" aria-label="Filters">
     <div class="size-group" role="group" aria-label="Size">
@@ -36,9 +46,8 @@
     <label class="sort-wrap">
       <span class="sr-only">Sort</span>
       <select id="mobile-sort">
-        <option value="rank:asc">Power rank</option>
-        <option value="params:desc">Param size</option>
-        <option value="price:asc">Best API · 3:1 $/M</option>
+        <option value="rank:asc">Benchmark rank</option>
+        <option value="price:asc">Cheapest API · 3:1 $/M</option>
         <option value="likes:desc">HF likes</option>
       </select>
     </label>
@@ -52,8 +61,8 @@
         <tr>
           <th scope="col"><button type="button" class="sort-btn is-active" data-sort="rank" data-dir="asc"># <span class="dir">↑</span></button></th>
           <th scope="col">Model</th>
-          <th scope="col"><button type="button" class="sort-btn" data-sort="params" data-dir="desc">Specs <span class="dir"></span></button></th>
-          <th scope="col"><button type="button" class="sort-btn" data-sort="price" data-dir="asc" title="Sorted by 3:1 blended $/M">Best API <span class="blend">3:1 $/M</span> <span class="dir"></span></button></th>
+          <th scope="col"><button type="button" class="sort-btn" data-sort="benchmark" data-dir="asc">Benchmark <span class="dir"></span></button></th>
+          <th scope="col"><button type="button" class="sort-btn" data-sort="price" data-dir="asc" title="Sorted by 3:1 blended $/M">Cheapest API <span class="blend">3:1 $/M</span> <span class="dir"></span></button></th>
           <th scope="col"><button type="button" class="sort-btn" data-sort="likes" data-dir="desc">Weights <span class="dir"></span></button></th>
         </tr>
       </thead>

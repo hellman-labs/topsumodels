@@ -8,6 +8,12 @@ const state = {
   openId: null,
 };
 
+const TIER_LABELS = {
+  aa: "Artificial Analysis Intelligence Index",
+  eci: "Epoch Capabilities Index — no AA score yet",
+  unbenchmarked: "Unbenchmarked — no published aggregate score yet",
+};
+
 const els = {
   updated: document.getElementById("updated"),
   status: document.getElementById("status"),
@@ -65,6 +71,10 @@ function specsText(model) {
   return `${formatParams(model.paramsB, model.activeParamsB)} · ${formatContext(model.contextLength)}`;
 }
 
+function rankValue(model) {
+  return model.rank == null ? 1_000_000 : model.rank;
+}
+
 function priceSortValue(model) {
   if (model.bestMeteredApi?.blendedPerM != null) return model.bestMeteredApi.blendedPerM;
   if (model.hasFlatSub) return 1_000_000;
@@ -77,7 +87,13 @@ function visibleModels() {
     if (state.size !== "all" && model.sizeBucket !== state.size) return false;
     if (state.hostedOnly && !(model.providers && model.providers.length)) return false;
     if (!q) return true;
-    const hay = [model.name, model.family, model.note, model.id, ...(model.providers || []).map((p) => `${p.provider} ${p.modelId}`)]
+    const hay = [
+      model.name,
+      model.family,
+      model.id,
+      model.benchmark?.matchedBaseModel,
+      ...(model.providers || []).map((p) => `${p.provider} ${p.modelId}`),
+    ]
       .join(" ")
       .toLowerCase();
     return hay.includes(q);
@@ -86,11 +102,10 @@ function visibleModels() {
   const dir = state.sortDir === "desc" ? -1 : 1;
   rows = [...rows].sort((a, b) => {
     let cmp = 0;
-    if (state.sortKey === "rank") cmp = a.rank - b.rank;
-    else if (state.sortKey === "params") cmp = (a.paramsB || 0) - (b.paramsB || 0);
+    if (state.sortKey === "rank" || state.sortKey === "benchmark") cmp = rankValue(a) - rankValue(b);
     else if (state.sortKey === "price") cmp = priceSortValue(a) - priceSortValue(b);
     else if (state.sortKey === "likes") cmp = (a.hfTop?.likes || 0) - (b.hfTop?.likes || 0);
-    if (cmp === 0) cmp = a.rank - b.rank;
+    if (cmp === 0) cmp = rankValue(a) - rankValue(b);
     return cmp * dir;
   });
   return rows;
@@ -134,24 +149,37 @@ function externalLink(href, text, className) {
   link.href = safe;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
+  link.addEventListener("click", (event) => {
+    event.stopPropagation();
+  });
   return link;
 }
 
+function cheapestOffer(model) {
+  if (model.bestMeteredApi) return { kind: "metered", offer: model.bestMeteredApi };
+  const flat = (model.providers || []).find((p) => p.pricingType === "flat_sub");
+  if (flat) return { kind: "flat", offer: flat };
+  return { kind: "weights", offer: null };
+}
+
 function appendBestApi(parent, model) {
-  if (model.bestMeteredApi) {
-    const extra = Math.max(0, (model.providers?.length || 0) - 1);
+  const cheapest = cheapestOffer(model);
+  const extra = Math.max(0, (model.providers?.length || 0) - 1);
+  if (cheapest.kind === "metered") {
     parent.appendChild(
       makeEl("span", {
         className: "price-main",
-        text: `${formatPrice(model.bestMeteredApi.inputPerM)} / ${formatPrice(model.bestMeteredApi.outputPerM)}`,
+        text: `${formatPrice(cheapest.offer.inputPerM)} / ${formatPrice(cheapest.offer.outputPerM)}`,
       }),
     );
-    parent.appendChild(makeEl("span", { className: "chip", text: model.bestMeteredApi.provider || "" }));
+    parent.appendChild(externalLink(cheapest.offer.url, `${cheapest.offer.provider || "API"} ↗`, "buy-link"));
     if (extra) parent.appendChild(makeEl("span", { className: "chip", text: `+${extra}` }));
     return;
   }
-  if (model.hasFlatSub) {
-    parent.appendChild(makeEl("span", { className: "chip", text: "Flat sub" }));
+  if (cheapest.kind === "flat") {
+    parent.appendChild(makeEl("span", { className: "price-main", text: "Flat sub" }));
+    parent.appendChild(externalLink(cheapest.offer.url, `${cheapest.offer.provider || "Featherless"} ↗`, "buy-link"));
+    if (extra) parent.appendChild(makeEl("span", { className: "chip", text: `+${extra}` }));
     return;
   }
   parent.appendChild(makeEl("span", { className: "muted", text: "Weights only" }));
@@ -166,19 +194,55 @@ function appendWeights(parent, model) {
   parent.appendChild(
     makeEl("span", {
       className: "weights-meta",
-      text: `${formatCount(model.hfTop.likes)} likes · ${formatCount(model.hfTop.downloads)} dl`,
+      text: `${formatCount(model.hfTop.likes)} likes`,
     }),
   );
 }
 
+function benchmarkBadge(model) {
+  const bench = model.benchmark || {};
+  const matched = bench.matchedBaseModel ? `Matched base model: ${bench.matchedBaseModel}` : "No matched base-model score";
+  if (bench.tier === "aa" && bench.aaScore != null) {
+    return makeEl("span", { className: "bench-badge bench-aa", text: `AA ${bench.aaScore}`, title: matched });
+  }
+  if (bench.tier === "eci" && bench.eciScore != null) {
+    return makeEl("span", {
+      className: "bench-badge bench-eci",
+      text: `ECI ${Number(bench.eciScore).toFixed(1)}`,
+      title: matched,
+    });
+  }
+  return makeEl("span", { className: "bench-badge muted", text: "—", title: matched });
+}
+
+function rankLabel(model) {
+  return model.rank == null ? "—" : String(model.rank);
+}
+
 function modelNameBlock(model) {
-  const wrap = makeEl("div", { className: "model-name" });
-  wrap.appendChild(document.createTextNode(model.name || model.id || ""));
-  if (model.isNew) wrap.appendChild(makeEl("span", { className: "new-pill", text: "New" }));
+  const wrap = makeEl("div", { className: "model-block" });
+  const name = makeEl("div", { className: "model-name" });
+  name.appendChild(document.createTextNode(model.name || model.id || ""));
+  if (model.isNew) name.appendChild(makeEl("span", { className: "new-pill", text: "New" }));
+  wrap.appendChild(name);
+  wrap.appendChild(makeEl("p", { className: "specs-line", text: specsText(model) }));
   return wrap;
 }
 
+function benchmarkDetails(model) {
+  const bench = model.benchmark || {};
+  const bits = [];
+  if (bench.matchedBaseModel) bits.push(`Matched base model: ${bench.matchedBaseModel}`);
+  if (bench.aaScore != null) bits.push(`AA Intelligence Index ${bench.aaScore}`);
+  if (bench.eciScore != null) bits.push(`ECI ${Number(bench.eciScore).toFixed(1)}`);
+  if (!bits.length) bits.push("No published aggregate benchmark for this base model.");
+  return bits.join(" · ");
+}
+
 function drawerNode(model) {
+  const wrap = makeEl("div", { className: "drawer-stack" });
+  wrap.appendChild(makeEl("p", { className: "bench-detail", text: benchmarkDetails(model) }));
+
   const grid = makeEl("div", { className: "drawer-grid" });
 
   const providersCol = makeEl("div");
@@ -210,7 +274,13 @@ function drawerNode(model) {
         text: "Copy",
         dataset: { copy: provider.modelId || "" },
       });
-      list.appendChild(makeEl("li", {}, [makeEl("span", { text: provider.provider || "" }), details, copy]));
+      list.appendChild(
+        makeEl("li", {}, [
+          externalLink(provider.url, `${provider.provider || "Provider"} ↗`, "buy-link"),
+          details,
+          copy,
+        ]),
+      );
     }
     providersCol.appendChild(list);
   }
@@ -238,25 +308,43 @@ function drawerNode(model) {
 
   grid.appendChild(providersCol);
   grid.appendChild(variantsCol);
-  return grid;
+  wrap.appendChild(grid);
+  return wrap;
+}
+
+function showTierDividers() {
+  return (state.sortKey === "rank" || state.sortKey === "benchmark") && state.sortDir === "asc";
+}
+
+function tierDividerRow(tier) {
+  const row = makeEl("tr", { className: "tier-row" });
+  const cell = makeEl("td", { colSpan: 5, className: "tier-label", text: TIER_LABELS[tier] || tier });
+  row.appendChild(cell);
+  return row;
 }
 
 function renderTable(models) {
   const fragment = document.createDocumentFragment();
+  let lastTier = null;
+  const dividers = showTierDividers();
   for (const model of models) {
+    const tier = model.benchmark?.tier || "unbenchmarked";
+    if (dividers && tier !== lastTier) {
+      fragment.appendChild(tierDividerRow(tier));
+      lastTier = tier;
+    }
     const open = state.openId === model.id;
     const row = makeEl("tr", {
       className: open ? "model-row is-open" : "model-row",
       dataset: { id: model.id || "" },
     });
-    row.appendChild(makeEl("td", { className: "rank", text: model.rank }));
-
+    row.appendChild(makeEl("td", { className: "rank", text: rankLabel(model) }));
     const modelCell = makeEl("td");
     modelCell.appendChild(modelNameBlock(model));
-    modelCell.appendChild(makeEl("p", { className: "note", text: model.note || "" }));
     row.appendChild(modelCell);
-
-    row.appendChild(makeEl("td", { className: "specs", text: specsText(model) }));
+    const benchCell = makeEl("td", { className: "benchmark" });
+    benchCell.appendChild(benchmarkBadge(model));
+    row.appendChild(benchCell);
     const priceCell = makeEl("td", { className: "price" });
     appendBestApi(priceCell, model);
     row.appendChild(priceCell);
@@ -279,16 +367,24 @@ function renderTable(models) {
 function renderCards(models) {
   els.cards.hidden = false;
   const fragment = document.createDocumentFragment();
+  let lastTier = null;
+  const dividers = showTierDividers();
   for (const model of models) {
+    const tier = model.benchmark?.tier || "unbenchmarked";
+    if (dividers && tier !== lastTier) {
+      fragment.appendChild(makeEl("p", { className: "tier-label card-tier", text: TIER_LABELS[tier] || tier }));
+      lastTier = tier;
+    }
     const open = state.openId === model.id;
     const card = makeEl("article", { className: "card", dataset: { id: model.id || "" } });
     const top = makeEl("div", { className: "card-top" });
     const title = makeEl("div");
-    title.appendChild(makeEl("span", { className: "rank", text: model.rank }));
+    title.appendChild(makeEl("span", { className: "rank", text: rankLabel(model) }));
     title.appendChild(document.createTextNode(" "));
     title.appendChild(makeEl("span", { className: "model-name", text: model.name || model.id || "" }));
     if (model.isNew) title.appendChild(makeEl("span", { className: "new-pill", text: "New" }));
     top.appendChild(title);
+    top.appendChild(benchmarkBadge(model));
     card.appendChild(top);
 
     const sub = makeEl("div", { className: "card-sub" });
@@ -311,7 +407,9 @@ function renderSortButtons() {
     const dir = btn.querySelector(".dir");
     dir.textContent = active ? (state.sortDir === "asc" ? "↑" : "↓") : "";
   });
-  els.mobileSort.value = `${state.sortKey}:${state.sortDir}`;
+  const mobileValue = `${state.sortKey}:${state.sortDir}`;
+  const allowed = [...els.mobileSort.options].some((opt) => opt.value === mobileValue);
+  els.mobileSort.value = allowed ? mobileValue : "rank:asc";
 }
 
 function render() {
