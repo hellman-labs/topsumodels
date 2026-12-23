@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>topsumodels</title>
+  <meta name="description" content="Most powerful currently available abliterated models, updated daily.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-main">
+      <h1 class="wordmark">topsumodels</h1>
+      <p class="subtitle">Most powerful currently available abliterated models, updated daily</p>
+    </div>
+    <div class="header-meta">
+      <p class="updated" id="updated">Updated —</p>
+      <a class="api-link" href="/api/models.json">/api/models.json</a>
+    </div>
+  </header>
+
+  <section class="toolbar" aria-label="Filters">
+    <div class="size-group" role="group" aria-label="Size">
+      <button type="button" class="pill is-active" data-size="all">All</button>
+      <button type="button" class="pill" data-size="frontier">100B+</button>
+      <button type="button" class="pill" data-size="mid">20–100B</button>
+      <button type="button" class="pill" data-size="compact">&lt;20B</button>
+    </div>
+    <button type="button" class="pill hosted-toggle" id="hosted-only" aria-pressed="false">Hosted API only</button>
+    <label class="search-wrap">
+      <span class="sr-only">Search models</span>
+      <input id="search" type="search" placeholder="Search" autocomplete="off">
+    </label>
+    <label class="sort-wrap">
+      <span class="sr-only">Sort</span>
+      <select id="mobile-sort">
+        <option value="rank:asc">Power rank</option>
+        <option value="params:desc">Param size</option>
+        <option value="price:asc">Best API · 3:1 $/M</option>
+        <option value="likes:desc">HF likes</option>
+      </select>
+    </label>
+  </section>
+
+  <p class="status" id="status">Loading catalog…</p>
+
+  <div class="table-wrap">
+    <table class="catalog" id="catalog">
+      <thead>
+        <tr>
+          <th scope="col"><button type="button" class="sort-btn is-active" data-sort="rank" data-dir="asc"># <span class="dir">↑</span></button></th>
+          <th scope="col">Model</th>
+          <th scope="col"><button type="button" class="sort-btn" data-sort="params" data-dir="desc">Specs <span class="dir"></span></button></th>
+          <th scope="col"><button type="button" class="sort-btn" data-sort="price" data-dir="asc" title="Sorted by 3:1 blended $/M">Best API <span class="blend">3:1 $/M</span> <span class="dir"></span></button></th>
+          <th scope="col"><button type="button" class="sort-btn" data-sort="likes" data-dir="desc">Weights <span class="dir"></span></button></th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <div class="cards" id="cards" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
