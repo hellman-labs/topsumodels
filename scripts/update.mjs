@@ -853,7 +853,7 @@ const METHODOLOGY = {
     },
   ],
   matching:
-    "Each catalog entry is matched to a canonical base model using official Hugging Face ids, OpenRouter id/name/hugging_face_id, and Epoch model names. Parameter count, Hugging Face likes, and LLM guesses are not used to override verified scores.",
+    "Each catalog entry is matched to a canonical base model using its public name, OpenRouter id/name, and Epoch model names. The primary family stem must match (mistral is not nemochonk). Generic words such as nano, mini, flash, pro, preview, plus, turbo, lite, small, medium, large, coder, instruct, and chat are never enough. Parameter count, Hugging Face likes, and LLM guesses are not used to override verified scores.",
 };
 
 function parseCsv(text) {
@@ -929,6 +929,89 @@ function keysLooselyEqual(a, b) {
   return /^(?:\d+(?:\.\d+)?[bmt]|a\d+b|\d+ba\d+b|\d+b-a\d+b)$/.test(rest);
 }
 
+const GENERIC_FAMILY_WORDS = new Set([
+  "nano",
+  "mini",
+  "flash",
+  "pro",
+  "preview",
+  "plus",
+  "turbo",
+  "lite",
+  "small",
+  "medium",
+  "large",
+  "coder",
+  "instruct",
+  "chat",
+  "abliterated",
+  "obliterated",
+  "obliteratus",
+  "heretic",
+  "uncensored",
+  "unrestricted",
+  "unrestrict",
+  "derestricted",
+  "huihui",
+  "base",
+  "apex",
+  "thinking",
+  "distill",
+]);
+
+const FAMILY_PATTERNS = [
+  ["nemochonk", /nemo[-_.\s]?chonk/i],
+  ["nemotron", /nemotron/i],
+  ["mistral", /\bmistral\b|mixtral|mistralai/i],
+  ["deepseek", /deepseek/i],
+  ["kimi", /\bkimi\b|moonshot/i],
+  ["glm", /\bglm\b|chatglm/i],
+  ["qwen", /qwen/i],
+  ["gemma", /gemma/i],
+  ["llama", /\bllama\b/i],
+  ["ergo", /\bergo\b/i],
+  ["muse", /\bmuse\b/i],
+  ["ernie", /ernie/i],
+  ["inkling", /inkling/i],
+  ["ling", /\bling\b/i],
+  ["gptoss", /gpt[-_.\s]?oss/i],
+  ["qwq", /\bqwq\b/i],
+  ["minimax", /minimax/i],
+  ["mimo", /\bmimo\b/i],
+];
+
+function familyStems(...texts) {
+  const blob = texts.filter(Boolean).join(" ");
+  const stems = new Set();
+  for (const [stem, re] of FAMILY_PATTERNS) {
+    if (re.test(blob)) stems.add(stem);
+  }
+  const tokens = blob.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  for (const tok of tokens) {
+    if (GENERIC_FAMILY_WORDS.has(tok) || /^\d/.test(tok)) continue;
+    const brand = tok.replace(/\d.*$/, "");
+    if (!brand || brand.length < 3 || GENERIC_FAMILY_WORDS.has(brand)) continue;
+    if ([...stems].some((stem) => brand.includes(stem) || stem.includes(brand))) continue;
+    stems.add(brand);
+  }
+  return stems;
+}
+
+function familiesCompatible(leftTexts, rightTexts) {
+  const left = familyStems(...leftTexts);
+  const right = familyStems(...rightTexts);
+  if (!left.size || !right.size) return false;
+  for (const stem of left) {
+    if (right.has(stem)) return true;
+  }
+  return false;
+}
+
+function hfRepoName(hfId) {
+  const id = String(hfId || "");
+  return id.includes("/") ? id.split("/").pop() : id;
+}
+
 async function fetchOpenRouterBenchmarks() {
   const json = await fetchJson("https://openrouter.ai/api/v1/models", { timeoutMs: 30000 });
   const rows = Array.isArray(json?.data) ? json.data : [];
@@ -940,14 +1023,16 @@ async function fetchOpenRouterBenchmarks() {
     if (aaScore == null) continue;
     const name = stripOrgPrefix(row.name || id);
     const hfId = row.hugging_face_id || null;
-    const canon = canonicalFromTexts([hfId, id, name, row.name]);
+    const canon = canonicalFromTexts([id, name, row.name]);
+    const keys = [benchKey(name), benchKey(id.split("/").pop())];
+    if (hfId && familiesCompatible([name, id], [hfRepoName(hfId)])) keys.push(benchKey(hfRepoName(hfId)));
     models.push({
       id,
       name,
       hfId,
       aaScore,
       canonId: canon.id,
-      keys: [...new Set([benchKey(name), benchKey(id.split("/").pop()), benchKey(hfId && hfId.split("/").pop())].filter(Boolean))],
+      keys: [...new Set(keys.filter(Boolean))],
     });
   }
   return models;
@@ -1043,13 +1128,22 @@ function catalogHfIds(model) {
   return ids;
 }
 
+function catalogFamilyTexts(model) {
+  return [model.name, model.id, model.family];
+}
+
 function findAaMatch(model, aaModels) {
   const hfIds = catalogHfIds(model);
   const keys = catalogMatchKeys(model);
   let best = null;
   for (const row of aaModels) {
+    if (!familiesCompatible(catalogFamilyTexts(model), [row.name, row.id])) continue;
     let score = 0;
-    if (row.hfId && hfIds.has(String(row.hfId).toLowerCase())) score = 100;
+    if (
+      row.hfId &&
+      familiesCompatible([row.name, row.id], [hfRepoName(row.hfId)]) &&
+      hfIds.has(String(row.hfId).toLowerCase())
+    ) score = 100;
     else if (row.canonId && row.canonId === model.id) score = 90;
     else if (row.keys.some((key) => keys.has(key))) score = 80;
     else if (row.keys.some((key) => [...keys].some((candidate) => keysLooselyEqual(key, candidate)))) score = 70;
@@ -1065,6 +1159,7 @@ function findEciMatch(model, eciModels) {
   const keys = catalogMatchKeys(model);
   let best = null;
   for (const row of eciModels) {
+    if (!familiesCompatible(catalogFamilyTexts(model), [row.name])) continue;
     let score = 0;
     if (row.canonId && row.canonId === model.id) score = 90;
     else if (row.keys.some((key) => keys.has(key))) score = 80;

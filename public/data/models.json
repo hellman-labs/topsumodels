@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T21:10:45.121Z",
+  "updatedAt": "2026-12-23T21:15:44.452Z",
   "newCount": 3,
   "ranking": "aa-then-eci",
   "methodology": {
@@ -29,61 +29,61 @@
         "rule": "Models with neither score rank in Tier 3, sorted by hosted availability then Hugging Face downloads and likes. They are listed separately and never mixed into the benchmarked leaderboard."
       }
     ],
-    "matching": "Each catalog entry is matched to a canonical base model using official Hugging Face ids, OpenRouter id/name/hugging_face_id, and Epoch model names. Parameter count, Hugging Face likes, and LLM guesses are not used to override verified scores."
+    "matching": "Each catalog entry is matched to a canonical base model using its public name, OpenRouter id/name, and Epoch model names. The primary family stem must match (mistral is not nemochonk). Generic words such as nano, mini, flash, pro, preview, plus, turbo, lite, small, medium, large, coder, instruct, and chat are never enough. Parameter count, Hugging Face likes, and LLM guesses are not used to override verified scores."
   },
   "sources": {
     "huggingface": {
       "ok": true,
       "count": 326,
-      "ms": 243,
+      "ms": 216,
       "error": null
     },
     "nanogpt": {
       "ok": true,
       "count": 78,
-      "ms": 10988,
+      "ms": 5995,
       "error": null
     },
     "venice": {
       "ok": true,
       "count": 15,
-      "ms": 189,
+      "ms": 429,
       "error": null
     },
     "chutes": {
       "ok": true,
       "count": 4,
-      "ms": 133,
+      "ms": 121,
       "error": null
     },
     "redpill": {
       "ok": true,
       "count": 9,
-      "ms": 404,
+      "ms": 354,
       "error": null
     },
     "featherless": {
       "ok": true,
       "count": 670,
-      "ms": 517,
+      "ms": 764,
       "error": null
     },
     "openrouterAa": {
       "ok": true,
       "count": 44,
-      "ms": 200,
+      "ms": 179,
       "error": null
     },
     "epochEci": {
       "ok": true,
       "count": 292,
-      "ms": 167,
+      "ms": 135,
       "error": null
     },
     "chutesIndex": {
       "ok": true,
       "count": 968,
-      "ms": 6100,
+      "ms": 200,
       "error": null
     }
   },
@@ -527,158 +527,6 @@
     },
     {
       "rank": 5,
-      "id": "nemochonk-nano-95b-a7b-abliterated",
-      "name": "Nemochonk Nano 95B A7B Abliterated",
-      "family": "Nemochonk",
-      "note": "MoE 95B total / 7B active; weights on Hugging Face",
-      "paramsB": 95,
-      "activeParamsB": 7,
-      "contextLength": null,
-      "sizeBucket": "mid",
-      "firstSeen": "2026-12-17T18:03:15.000Z",
-      "isNew": false,
-      "bestMeteredApi": null,
-      "hasFlatSub": false,
-      "providers": [],
-      "hfTop": {
-        "id": "kitaniai/NemoChonk-Nano-95B-A7B-Abliterated",
-        "likes": 6,
-        "downloads": 245,
-        "url": "https://huggingface.co/kitaniai/NemoChonk-Nano-95B-A7B-Abliterated"
-      },
-      "hfVariants": [
-        {
-          "id": "kitaniai/NemoChonk-Nano-95B-A7B-Abliterated",
-          "likes": 6,
-          "downloads": 245,
-          "trendingScore": 4.199999999999999,
-          "createdAt": "2026-12-17T18:03:15.000Z",
-          "url": "https://huggingface.co/kitaniai/NemoChonk-Nano-95B-A7B-Abliterated"
-        }
-      ],
-      "benchmark": {
-        "tier": "aa",
-        "aaScore": 33,
-        "eciScore": null,
-        "matchedBaseModel": "Mistral 5 Nano"
-      }
-    },
-    {
-      "rank": 6,
-      "id": "nemochonk-nano-95b-a7b-abliterated-apex",
-      "name": "Nemochonk Nano 95B A7B Abliterated Apex",
-      "family": "Nemochonk",
-      "note": "MoE 95B total / 7B active; weights on Hugging Face",
-      "paramsB": 95,
-      "activeParamsB": 7,
-      "contextLength": 1048576,
-      "sizeBucket": "mid",
-      "firstSeen": "2026-12-18T13:09:17.000Z",
-      "isNew": false,
-      "bestMeteredApi": null,
-      "hasFlatSub": false,
-      "providers": [],
-      "hfTop": {
-        "id": "mudler/NemoChonk-Nano-95B-A7B-Abliterated-APEX-GGUF",
-        "likes": 9,
-        "downloads": 42211,
-        "url": "https://huggingface.co/mudler/NemoChonk-Nano-95B-A7B-Abliterated-APEX-GGUF"
-      },
-      "hfVariants": [
-        {
-          "id": "mudler/NemoChonk-Nano-95B-A7B-Abliterated-APEX-GGUF",
-          "likes": 9,
-          "downloads": 42211,
-          "trendingScore": 6.3,
-          "createdAt": "2026-12-18T13:09:17.000Z",
-          "url": "https://huggingface.co/mudler/NemoChonk-Nano-95B-A7B-Abliterated-APEX-GGUF"
-        }
-      ],
-      "benchmark": {
-        "tier": "aa",
-        "aaScore": 33,
-        "eciScore": null,
-        "matchedBaseModel": "Mistral 5 Nano"
-      }
-    },
-    {
-      "rank": 7,
-      "id": "nemochonk-nano-95b-a7b-obliterated",
-      "name": "Nemochonk Nano 95B A7B Obliterated",
-      "family": "Nemochonk",
-      "note": "MoE 95B total / 7B active; weights on Hugging Face",
-      "paramsB": 95,
-      "activeParamsB": 7,
-      "contextLength": null,
-      "sizeBucket": "mid",
-      "firstSeen": "2026-12-17T23:35:01.000Z",
-      "isNew": false,
-      "bestMeteredApi": null,
-      "hasFlatSub": false,
-      "providers": [],
-      "hfTop": {
-        "id": "OBLITERATUS/NemoChonk-Nano-95B-A7B-OBLITERATED",
-        "likes": 20,
-        "downloads": 394,
-        "url": "https://huggingface.co/OBLITERATUS/NemoChonk-Nano-95B-A7B-OBLITERATED"
-      },
-      "hfVariants": [
-        {
-          "id": "OBLITERATUS/NemoChonk-Nano-95B-A7B-OBLITERATED",
-          "likes": 20,
-          "downloads": 394,
-          "trendingScore": 14,
-          "createdAt": "2026-12-17T23:35:01.000Z",
-          "url": "https://huggingface.co/OBLITERATUS/NemoChonk-Nano-95B-A7B-OBLITERATED"
-        }
-      ],
-      "benchmark": {
-        "tier": "aa",
-        "aaScore": 33,
-        "eciScore": null,
-        "matchedBaseModel": "Mistral 5 Nano"
-      }
-    },
-    {
-      "rank": 8,
-      "id": "nemochonk-nano-95b-a7b-preview-abliterated-halogen-loom",
-      "name": "Nemochonk Nano 95B A7B Preview Abliterated Halogen Loom",
-      "family": "Nemochonk",
-      "note": "MoE 95B total / 7B active; weights on Hugging Face",
-      "paramsB": 95,
-      "activeParamsB": 7,
-      "contextLength": null,
-      "sizeBucket": "mid",
-      "firstSeen": "2026-12-19T00:28:19.000Z",
-      "isNew": false,
-      "bestMeteredApi": null,
-      "hasFlatSub": false,
-      "providers": [],
-      "hfTop": {
-        "id": "Quat3rnion/NemoChonk-Nano-95B-A7B-Preview-abliterated-Halogen-Loom",
-        "likes": 5,
-        "downloads": 0,
-        "url": "https://huggingface.co/Quat3rnion/NemoChonk-Nano-95B-A7B-Preview-abliterated-Halogen-Loom"
-      },
-      "hfVariants": [
-        {
-          "id": "Quat3rnion/NemoChonk-Nano-95B-A7B-Preview-abliterated-Halogen-Loom",
-          "likes": 5,
-          "downloads": 0,
-          "trendingScore": 3.5,
-          "createdAt": "2026-12-19T00:28:19.000Z",
-          "url": "https://huggingface.co/Quat3rnion/NemoChonk-Nano-95B-A7B-Preview-abliterated-Halogen-Loom"
-        }
-      ],
-      "benchmark": {
-        "tier": "aa",
-        "aaScore": 33,
-        "eciScore": null,
-        "matchedBaseModel": "Mistral 5 Nano"
-      }
-    },
-    {
-      "rank": 9,
       "id": "deepseek-v4.1-flash-1017",
       "name": "DeepSeek V4.1 Flash 1017",
       "family": "DeepSeek",
@@ -827,7 +675,7 @@
       }
     },
     {
-      "rank": 10,
+      "rank": 6,
       "id": "muse-glimmer-1.5-30b",
       "name": "Muse Glimmer 1.5 30B",
       "family": "Muse",
@@ -942,7 +790,7 @@
       }
     },
     {
-      "rank": 11,
+      "rank": 7,
       "id": "ernie-5.5-flash",
       "name": "ERNIE 5.5 Flash",
       "family": "ERNIE",
@@ -980,7 +828,7 @@
       }
     },
     {
-      "rank": 12,
+      "rank": 8,
       "id": "ling-3.2-flash",
       "name": "Ling 3.2 Flash",
       "family": "Ling",
@@ -1026,7 +874,7 @@
       }
     },
     {
-      "rank": 13,
+      "rank": 9,
       "id": "glm-5.3-flash",
       "name": "GLM-5.3 Flash",
       "family": "GLM",
@@ -1183,7 +1031,7 @@
       }
     },
     {
-      "rank": 14,
+      "rank": 10,
       "id": "mistral-large-4",
       "name": "Mistral Large 4",
       "family": "Mistral",
@@ -1229,7 +1077,7 @@
       }
     },
     {
-      "rank": 15,
+      "rank": 11,
       "id": "qwen4-35b-a3b",
       "name": "Qwen4 35B-A3B",
       "family": "Qwen",
@@ -1361,7 +1209,7 @@
           "id": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
           "likes": 1789,
           "downloads": 10471830,
-          "trendingScore": 118.3,
+          "trendingScore": 117.6,
           "createdAt": "2026-12-04T14:01:48.000Z",
           "url": "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF"
         },
@@ -1422,7 +1270,7 @@
       }
     },
     {
-      "rank": 16,
+      "rank": 12,
       "id": "inkling-2-mini",
       "name": "Inkling 2 Mini",
       "family": "Inkling",
@@ -1516,7 +1364,7 @@
       }
     },
     {
-      "rank": 17,
+      "rank": 13,
       "id": "kimi-k3",
       "name": "Kimi K3",
       "family": "Kimi",
@@ -1562,7 +1410,7 @@
       }
     },
     {
-      "rank": 18,
+      "rank": 14,
       "id": "glm-5.3",
       "name": "GLM-5.3",
       "family": "GLM",
@@ -1667,7 +1515,7 @@
       }
     },
     {
-      "rank": 19,
+      "rank": 15,
       "id": "deepseek-v4.1-flash",
       "name": "DeepSeek V4.1 Flash",
       "family": "DeepSeek",
@@ -1752,7 +1600,7 @@
       }
     },
     {
-      "rank": 20,
+      "rank": 16,
       "id": "deepseek-v4-flash-0731",
       "name": "DeepSeek V4 Flash 0731",
       "family": "DeepSeek",
@@ -1790,7 +1638,7 @@
       }
     },
     {
-      "rank": 21,
+      "rank": 17,
       "id": "glm-5.2",
       "name": "GLM-5.2",
       "family": "GLM",
@@ -1828,7 +1676,7 @@
       }
     },
     {
-      "rank": 22,
+      "rank": 18,
       "id": "qwen3.8-27b",
       "name": "Qwen3.8 27B",
       "family": "Qwen",
@@ -2051,7 +1899,7 @@
       }
     },
     {
-      "rank": 23,
+      "rank": 19,
       "id": "qwen3.6-plus",
       "name": "Qwen 3.6 Plus Uncensored",
       "family": "Qwen",
@@ -2094,7 +1942,7 @@
       }
     },
     {
-      "rank": 24,
+      "rank": 20,
       "id": "qwen3.6-27b",
       "name": "Qwen3.6 27B",
       "family": "Qwen",
@@ -2241,7 +2089,7 @@
       }
     },
     {
-      "rank": 25,
+      "rank": 21,
       "id": "deepseek-v4-flash",
       "name": "DeepSeek V4 Flash",
       "family": "DeepSeek",
@@ -2311,7 +2159,7 @@
       }
     },
     {
-      "rank": 26,
+      "rank": 22,
       "id": "gemma-4-31b",
       "name": "Gemma 4 31B",
       "family": "Gemma",
@@ -2482,7 +2330,7 @@
       }
     },
     {
-      "rank": 27,
+      "rank": 23,
       "id": "qwen3.6-35b-a3b",
       "name": "Qwen3.6 35B-A3B",
       "family": "Qwen",
@@ -2637,7 +2485,7 @@
       }
     },
     {
-      "rank": 28,
+      "rank": 24,
       "id": "qwen3.5-35b-a3b",
       "name": "Qwen3.5 35B-A3B",
       "family": "Qwen",
@@ -2686,7 +2534,7 @@
       }
     },
     {
-      "rank": 29,
+      "rank": 25,
       "id": "gemma-4-26b-a4b",
       "name": "Gemma 4 26B-A4B",
       "family": "Gemma",
@@ -2869,7 +2717,7 @@
       }
     },
     {
-      "rank": 30,
+      "rank": 26,
       "id": "gpt-oss-120b-abliterated-i1",
       "name": "Gpt Oss 120B Abliterated I1",
       "family": "Gpt",
@@ -2907,7 +2755,7 @@
       }
     },
     {
-      "rank": 31,
+      "rank": 27,
       "id": "qwen3.5-9b",
       "name": "Qwen3.5 9B",
       "family": "Qwen",
@@ -3080,7 +2928,7 @@
       }
     },
     {
-      "rank": 32,
+      "rank": 28,
       "id": "qwen3-235b-a22b",
       "name": "Qwen3 235B-A22B",
       "family": "Qwen",
@@ -3118,7 +2966,7 @@
       }
     },
     {
-      "rank": 33,
+      "rank": 29,
       "id": "qwq-32b-abliterated",
       "name": "Qwq 32B Abliterated",
       "family": "Qwq",
@@ -3167,7 +3015,7 @@
       }
     },
     {
-      "rank": 34,
+      "rank": 30,
       "id": "qwq-32b-preview-abliterated",
       "name": "Qwq 32B Preview Abliterated",
       "family": "Qwq",
@@ -3216,7 +3064,7 @@
       }
     },
     {
-      "rank": 35,
+      "rank": 31,
       "id": "qwen3-14b-abliterated",
       "name": "Qwen3 14B Abliterated",
       "family": "Qwen3",
@@ -3295,7 +3143,7 @@
       }
     },
     {
-      "rank": 36,
+      "rank": 32,
       "id": "gpt-oss-20b",
       "name": "GPT-OSS 20B",
       "family": "GPT-OSS",
@@ -3357,7 +3205,7 @@
       }
     },
     {
-      "rank": 37,
+      "rank": 33,
       "id": "josiefied-qwen3-8b-abliterated-v1",
       "name": "Josiefied Qwen3 8B Abliterated V1",
       "family": "Josiefied",
@@ -3406,7 +3254,7 @@
       }
     },
     {
-      "rank": 38,
+      "rank": 34,
       "id": "qwen3-8b-abliterated",
       "name": "Qwen3 8B Abliterated",
       "family": "Qwen3",
@@ -3475,7 +3323,7 @@
       }
     },
     {
-      "rank": 39,
+      "rank": 35,
       "id": "qwen3-8b-abliterated-v2",
       "name": "Qwen3 8B Abliterated V2",
       "family": "Qwen3",
@@ -3524,7 +3372,7 @@
       }
     },
     {
-      "rank": 40,
+      "rank": 36,
       "id": "qwen2.5-72b-abliterated",
       "name": "Qwen2.5 72B Abliterated",
       "family": "Qwen2.5",
@@ -3579,7 +3427,7 @@
       }
     },
     {
-      "rank": 41,
+      "rank": 37,
       "id": "qwen2.5-72b-heretic",
       "name": "Qwen2.5 72B Heretic",
       "family": "Qwen2.5",
@@ -3614,7 +3462,7 @@
       }
     },
     {
-      "rank": 42,
+      "rank": 38,
       "id": "gemma-3-27b",
       "name": "Gemma 3 27B",
       "family": "Gemma",
@@ -3721,7 +3569,7 @@
       }
     },
     {
-      "rank": 43,
+      "rank": 39,
       "id": "llama-3.3-70b",
       "name": "Llama 3.3 70B",
       "family": "Llama",
@@ -3838,7 +3686,7 @@
       }
     },
     {
-      "rank": 44,
+      "rank": 40,
       "id": "llama-3.1-70b-abliterated",
       "name": "Llama 3.1 70B Abliterated",
       "family": "Llama",
@@ -3883,7 +3731,7 @@
       }
     },
     {
-      "rank": 45,
+      "rank": 41,
       "id": "llama-3-70b-abliterated",
       "name": "Llama 3 70B Abliterated",
       "family": "Llama",
@@ -3928,7 +3776,7 @@
       }
     },
     {
-      "rank": 46,
+      "rank": 42,
       "id": "qwen2.5-7b-abliterated-v2",
       "name": "Qwen2.5 7B Abliterated V2",
       "family": "Qwen2.5",
@@ -3977,7 +3825,7 @@
       }
     },
     {
-      "rank": 47,
+      "rank": 43,
       "id": "mistral-nemo-12b",
       "name": "Mistral Nemo 12B",
       "family": "Mistral",
@@ -4062,7 +3910,7 @@
       }
     },
     {
-      "rank": 48,
+      "rank": 44,
       "id": "llama-3.1-8b",
       "name": "Llama 3.1 8B",
       "family": "Llama",
@@ -4187,7 +4035,7 @@
       }
     },
     {
-      "rank": 49,
+      "rank": 45,
       "id": "qwen2.5-coder-7b-abliterated",
       "name": "Qwen2.5 Coder 7B Abliterated",
       "family": "Qwen2.5",
@@ -4246,7 +4094,7 @@
       }
     },
     {
-      "rank": 50,
+      "rank": 46,
       "id": "qwen2.5-coder-3b-abliterated",
       "name": "Qwen2.5 Coder 3B Abliterated",
       "family": "Qwen2.5",
@@ -7685,6 +7533,44 @@
     },
     {
       "rank": null,
+      "id": "nemochonk-nano-95b-a7b-abliterated-apex",
+      "name": "Nemochonk Nano 95B A7B Abliterated Apex",
+      "family": "Nemochonk",
+      "note": "MoE 95B total / 7B active; weights on Hugging Face",
+      "paramsB": 95,
+      "activeParamsB": 7,
+      "contextLength": 1048576,
+      "sizeBucket": "mid",
+      "firstSeen": "2026-12-18T13:09:17.000Z",
+      "isNew": false,
+      "bestMeteredApi": null,
+      "hasFlatSub": false,
+      "providers": [],
+      "hfTop": {
+        "id": "mudler/NemoChonk-Nano-95B-A7B-Abliterated-APEX-GGUF",
+        "likes": 9,
+        "downloads": 42211,
+        "url": "https://huggingface.co/mudler/NemoChonk-Nano-95B-A7B-Abliterated-APEX-GGUF"
+      },
+      "hfVariants": [
+        {
+          "id": "mudler/NemoChonk-Nano-95B-A7B-Abliterated-APEX-GGUF",
+          "likes": 9,
+          "downloads": 42211,
+          "trendingScore": 6.3,
+          "createdAt": "2026-12-18T13:09:17.000Z",
+          "url": "https://huggingface.co/mudler/NemoChonk-Nano-95B-A7B-Abliterated-APEX-GGUF"
+        }
+      ],
+      "benchmark": {
+        "tier": "unbenchmarked",
+        "aaScore": null,
+        "eciScore": null,
+        "matchedBaseModel": null
+      }
+    },
+    {
+      "rank": null,
       "id": "spark-x2.6-4b-abliterated-fit",
       "name": "Spark X2.6 4B Abliterated Fit",
       "family": "Spark",
@@ -8339,6 +8225,82 @@
     },
     {
       "rank": null,
+      "id": "nemochonk-nano-95b-a7b-obliterated",
+      "name": "Nemochonk Nano 95B A7B Obliterated",
+      "family": "Nemochonk",
+      "note": "MoE 95B total / 7B active; weights on Hugging Face",
+      "paramsB": 95,
+      "activeParamsB": 7,
+      "contextLength": null,
+      "sizeBucket": "mid",
+      "firstSeen": "2026-12-17T23:35:01.000Z",
+      "isNew": false,
+      "bestMeteredApi": null,
+      "hasFlatSub": false,
+      "providers": [],
+      "hfTop": {
+        "id": "OBLITERATUS/NemoChonk-Nano-95B-A7B-OBLITERATED",
+        "likes": 20,
+        "downloads": 394,
+        "url": "https://huggingface.co/OBLITERATUS/NemoChonk-Nano-95B-A7B-OBLITERATED"
+      },
+      "hfVariants": [
+        {
+          "id": "OBLITERATUS/NemoChonk-Nano-95B-A7B-OBLITERATED",
+          "likes": 20,
+          "downloads": 394,
+          "trendingScore": 14,
+          "createdAt": "2026-12-17T23:35:01.000Z",
+          "url": "https://huggingface.co/OBLITERATUS/NemoChonk-Nano-95B-A7B-OBLITERATED"
+        }
+      ],
+      "benchmark": {
+        "tier": "unbenchmarked",
+        "aaScore": null,
+        "eciScore": null,
+        "matchedBaseModel": null
+      }
+    },
+    {
+      "rank": null,
+      "id": "nemochonk-nano-95b-a7b-abliterated",
+      "name": "Nemochonk Nano 95B A7B Abliterated",
+      "family": "Nemochonk",
+      "note": "MoE 95B total / 7B active; weights on Hugging Face",
+      "paramsB": 95,
+      "activeParamsB": 7,
+      "contextLength": null,
+      "sizeBucket": "mid",
+      "firstSeen": "2026-12-17T18:03:15.000Z",
+      "isNew": false,
+      "bestMeteredApi": null,
+      "hasFlatSub": false,
+      "providers": [],
+      "hfTop": {
+        "id": "kitaniai/NemoChonk-Nano-95B-A7B-Abliterated",
+        "likes": 6,
+        "downloads": 245,
+        "url": "https://huggingface.co/kitaniai/NemoChonk-Nano-95B-A7B-Abliterated"
+      },
+      "hfVariants": [
+        {
+          "id": "kitaniai/NemoChonk-Nano-95B-A7B-Abliterated",
+          "likes": 6,
+          "downloads": 245,
+          "trendingScore": 4.199999999999999,
+          "createdAt": "2026-12-17T18:03:15.000Z",
+          "url": "https://huggingface.co/kitaniai/NemoChonk-Nano-95B-A7B-Abliterated"
+        }
+      ],
+      "benchmark": {
+        "tier": "unbenchmarked",
+        "aaScore": null,
+        "eciScore": null,
+        "matchedBaseModel": null
+      }
+    },
+    {
+      "rank": null,
       "id": "laguna-s-2.1-uncensored",
       "name": "Laguna S 2.1 Uncensored",
       "family": "Laguna",
@@ -8496,6 +8458,44 @@
           "trendingScore": 4.199999999999999,
           "createdAt": "2026-12-22T02:56:40.000Z",
           "url": "https://huggingface.co/Kujirachan/NemoChonk-Nano-95B-A7B-Preview-CHiPS-Abliterated-Strata"
+        }
+      ],
+      "benchmark": {
+        "tier": "unbenchmarked",
+        "aaScore": null,
+        "eciScore": null,
+        "matchedBaseModel": null
+      }
+    },
+    {
+      "rank": null,
+      "id": "nemochonk-nano-95b-a7b-preview-abliterated-halogen-loom",
+      "name": "Nemochonk Nano 95B A7B Preview Abliterated Halogen Loom",
+      "family": "Nemochonk",
+      "note": "MoE 95B total / 7B active; weights on Hugging Face",
+      "paramsB": 95,
+      "activeParamsB": 7,
+      "contextLength": null,
+      "sizeBucket": "mid",
+      "firstSeen": "2026-12-19T00:28:19.000Z",
+      "isNew": false,
+      "bestMeteredApi": null,
+      "hasFlatSub": false,
+      "providers": [],
+      "hfTop": {
+        "id": "Quat3rnion/NemoChonk-Nano-95B-A7B-Preview-abliterated-Halogen-Loom",
+        "likes": 5,
+        "downloads": 0,
+        "url": "https://huggingface.co/Quat3rnion/NemoChonk-Nano-95B-A7B-Preview-abliterated-Halogen-Loom"
+      },
+      "hfVariants": [
+        {
+          "id": "Quat3rnion/NemoChonk-Nano-95B-A7B-Preview-abliterated-Halogen-Loom",
+          "likes": 5,
+          "downloads": 0,
+          "trendingScore": 3.5,
+          "createdAt": "2026-12-19T00:28:19.000Z",
+          "url": "https://huggingface.co/Quat3rnion/NemoChonk-Nano-95B-A7B-Preview-abliterated-Halogen-Loom"
         }
       ],
       "benchmark": {
